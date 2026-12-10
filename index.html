@@ -9,7 +9,40 @@
 </head>
 <body>
 
-	
+      <div class="deposit-screen-confirm">
+
+        <!-- 【確認画面】のヘッダー（バツボタン）　-->
+        <div class="deposit-modal-header">
+          <button class="deposit-close-btn" onclick="closeDepositModalForce()">
+            <span></span>
+            <span></span>
+          </button>
+        </div>  
+
+        <div class="deposit-modal-body"><!-- body② -->   
+        
+            <p class="confirm-intro-title">以下の内容で入金します</p>
+
+            <div class="confirm-receipt-card">
+              <div class="receipt-row">
+                <span class="receipt-label">入金先カード</span>
+                <span class="receipt-value" id="confirmCard">--</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">支払い方法</span>
+                <span class="receipt-value" id="confirmMethod">--</span>
+              </div>
+            </div> 
+            
+            <!-- 【入金確定ボタン】 -->
+            <button class="final-deposit-submit-btn" id="finalDepositBtn">¥1,000 入金する</button> 
+            
+            <!-- 【キャンセルボタン】 -->
+            <button class="confirm-back-btn" onclick="closeDepositModalForce()">キャンセル</button>
+            
+        </div><!-- .deposit-modal-body ②-->
+
+      </div><!-- .deposit-screen-confirm -->	
      
 
 
