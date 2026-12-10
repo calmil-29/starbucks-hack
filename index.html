@@ -9,7 +9,15 @@
 </head>
 <body>
 
- 
+ // 支払い方法が登録されているか最終確認
+const paymentMethodEl = document.getElementById('confirmMethod');
+
+const paymentMethod = paymentMethodEl?.textContent.trim();
+
+if (!paymentMethod || paymentMethod === '--' || paymentMethod === '未登録') {
+    alert('支払い方法を選択してください。');
+    return;
+}
 
 
 	
