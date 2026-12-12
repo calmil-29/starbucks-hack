@@ -10,37 +10,38 @@
 <body>
 
 
-<!-- モバイルオーダーの入り口 -->
-<li class="main-banner-item">
-  <a href="#"
-     class="main-banner-link is-order-and-pay"
-     role="button"
-     aria-label="モバイルオーダーで注文する"
-     data-modal-title="モバイルオーダー"
-     data-modal-message="この機能は現在ご利用いただけません。"
-     onclick="event.preventDefault(); openInfoModal(this)">
+<!-- 共通案内モーダル -->
+<div class="info-modal" id="infoModal">
 
-    <div class="order-content">
-      <div class="order-text-side">
-        <strong>MOBILE ORDER &amp; PAY</strong>
-        <span class="order-btn">モバイルオーダーする</span>
-      </div>
+  <div class="info-modal-content">
 
-      <div class="order-visual-side">
-        <p class="order-copy">
-          レジに並ばず、<br>お店で受け取り
-        </p>
+    <!-- 閉じるボタン -->
+    <button
+      type="button"
+      class="info-modal-close"
+      onclick="closeInfoModal()"
+      aria-label="閉じる">
+      <span></span>
+      <span></span>
+    </button>
 
-        <div class="order-icon">
-          <img src="images/icon-mobile-order.svg" alt="">
-        </div>
-      </div>
-    </div>
+    <!-- タイトル -->
+    <h2 class="info-modal-title" id="infoModalTitle"></h2>
 
-  </a>
-</li>
+    <!-- 案内文 -->
+    <p class="info-modal-message" id="infoModalMessage"></p>
 
- 
+    <!-- 閉じるボタン -->
+    <button
+      type="button"
+      class="info-modal-submit"
+      onclick="closeInfoModal()">
+      閉じる
+    </button>
+
+  </div>
+
+</div>
 	
 
 ♥️ 無代へ渡す用 
