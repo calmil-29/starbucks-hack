@@ -10,6 +10,133 @@
 <body>
 
 
+/* =========================================
+   共通案内モーダル
+========================================= */
+
+.info-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+/* 表示状態 */
+.info-modal.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* モーダル本体 */
+.info-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 400px;
+
+    padding: 35px 25px 25px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border-radius: 16px;
+
+    text-align: center;
+
+    transform: translateY(10px);
+    transition: transform 0.3s ease;
+}
+
+/* 表示時の本体 */
+.info-modal.is-active .info-modal-content {
+    transform: translateY(0);
+}
+
+/* 閉じる × ボタン */
+.info-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.info-modal-close span {
+    position: absolute;
+
+    width: 20px;
+    height: 1.5px;
+
+    background-color: #333333;
+}
+
+.info-modal-close span:first-child {
+    transform: rotate(45deg);
+}
+
+.info-modal-close span:last-child {
+    transform: rotate(-45deg);
+}
+
+/* タイトル */
+.info-modal-title {
+    margin: 15px 0 20px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+}
+
+/* 案内文 */
+.info-modal-message {
+    margin: 0 0 30px;
+
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555555;
+}
+
+/* 閉じるボタン */
+.info-modal-submit {
+    width: 100%;
+    max-width: 260px;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 25px;
+
+    background-color: #00754a;
+    color: #ffffff;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
 
 	
 
