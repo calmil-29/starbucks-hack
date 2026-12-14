@@ -9,59 +9,26 @@
 </head>
 <body>
 
-	
-// ==========================================
-// 共通案内モーダル
-// ==========================================
-
-// モーダルを開く
-function openInfoModal(trigger) {
-
-    const infoModal = document.getElementById('infoModal');
-    const infoModalTitle = document.getElementById('infoModalTitle');
-    const infoModalMessage = document.getElementById('infoModalMessage');
-
-    if (!infoModal || !infoModalTitle || !infoModalMessage) return;
-
-    // 呼び出し元からタイトルと本文を取得
-    const title = trigger.dataset.modalTitle;
-    const message = trigger.dataset.modalMessage;
-
-    // モーダルに内容を反映
-    infoModalTitle.textContent = title;
-    infoModalMessage.textContent = message;
-
-    // モーダルを表示
-    infoModal.classList.add('is-active');
+.card-front::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;  
+    background: /* 下部をくっきり引き締める、下から上(100%)へ消えてくグラデ */ 
+                linear-gradient(to bottom,
+                rgba(0, 0, 0, 0.2) 0%, 
+                rgba(0, 0, 0, 0.9) 60%, 
+                rgba(0, 0, 0, 1.0) 100% 
+    );
+    border: 1px solid rgba(225, 225, 225, 0.2);/* 白い境界線 */
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 0 0 rgba(225, 225, 225, 0.2);/* インナーシャドウ(内側の白い光) */
+    z-index: 2;
+    border-radius: 10px;
 }
-
-
-// モーダルを閉じる
-function closeInfoModal() {
-
-    const infoModal = document.getElementById('infoModal');
-
-    if (!infoModal) return;
-
-    infoModal.classList.remove('is-active');
-}
-
-
-// 背景クリックでモーダルを閉じる
-const infoModal = document.getElementById('infoModal');
-
-if (infoModal) {
-    infoModal.addEventListener('click', function(event) {
-
-        // モーダル本体の内側をクリックした場合は何もしない
-        if (event.target.closest('.info-modal-content')) return;
-
-        // 背景部分をクリックした場合だけ閉じる
-        closeInfoModal();
-
-    });
-}
-
 
 ♥️ 無代へ渡す用 
 
