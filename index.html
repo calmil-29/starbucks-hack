@@ -9,24 +9,62 @@
 </head>
 <body>
 
-	確認。商品メニューのパネルのこれに<p>対象外</p> を追加して CSS ::after で重ねる感じ？
-          <ul class="panel-grid">
+	<ul class="panel-grid">
 
-            <li class="panel-item">
-              <a href="">
-                <div class="panel-img">
-                  <img src="images/キャラメルマキアート.svg" alt="">
-                </div>
+  <!-- 実装対象 -->
+  <li class="panel-item">
+    <a href="product-detail.html">
+      <div class="panel-img">
+        <img src="images/キャラメルマキアート.svg" alt="">
+      </div>
 
-                <div class="panel-label">
-                  <span>キャラメル マキアート</span>
-                  <span>¥550〜</span>
-                </div>
-              </a>
-            </li>
+      <div class="panel-label">
+        <span>キャラメル マキアート</span>
+        <span>¥550〜</span>
+      </div>
+    </a>
+  </li>
 
-	QRコードのデザインは時間かかりそうだから、先に商品メニューと商品詳細を終わらせることにするよ		  
-			  
+  <!-- 制作対象外 -->
+  <li class="panel-item is-disabled">
+    <a href="#" aria-disabled="true" tabindex="-1">
+      <div class="panel-img">
+        <img src="images/商品画像.svg" alt="">
+      </div>
+
+      <div class="panel-label">
+        <span>商品名</span>
+        <span>¥550〜</span>
+      </div>
+    </a>
+  </li>
+
+</ul>
+
+/* 画像の基準位置 */
+.panel-img {
+    position: relative;
+}
+
+/* 対象外商品のグレーオーバーレイ */
+.panel-item.is-disabled .panel-img::after {
+    content: "対象外";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(100, 100, 100, 0.4);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 対象外商品の操作を無効化 */
+.panel-item.is-disabled a {
+    pointer-events: none;
+    cursor: default;
+}
 
 
 			  
