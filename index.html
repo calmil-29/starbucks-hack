@@ -9,62 +9,53 @@
 </head>
 <body>
 
-	<ul class="panel-grid">
+        <div class="store-menu-content" data-store-content="regular">
+        
+          <!-- 商品カード -->
+          <ul class="panel-grid">
 
-  <!-- 実装対象 -->
-  <li class="panel-item">
-    <a href="product-detail.html">
-      <div class="panel-img">
-        <img src="images/キャラメルマキアート.svg" alt="">
-      </div>
+            <!-- 制作対象・代表パネル（１） -->
+            <li class="panel-item">
+              <a href="Product detail.html">
+                <div class="panel-img">
+                  <img src="images/ブリュードコーヒー.svg" alt="">
+                </div>
 
-      <div class="panel-label">
-        <span>キャラメル マキアート</span>
-        <span>¥550〜</span>
-      </div>
-    </a>
-  </li>
+                <div class="panel-label">
+                  <span>ブリュード コーヒー</span>
+                  <span>¥380〜</span>
+                </div>
+              </a>
+            </li>
 
-  <!-- 制作対象外 -->
-  <li class="panel-item is-disabled">
-    <a href="#" aria-disabled="true" tabindex="-1">
-      <div class="panel-img">
-        <img src="images/商品画像.svg" alt="">
-      </div>
+            <li class="panel-item is-disabled">
+              <div>
+                <div class="panel-img">
+                  <img src="images/カフェミスト.svg" alt="">
+                </div>
 
-      <div class="panel-label">
-        <span>商品名</span>
-        <span>¥550〜</span>
-      </div>
-    </a>
-  </li>
+                <div class="panel-label">
+                  <span>カフェミスト</span>
+                  <span>¥435〜</span>
+                </div>
+              </div>  
+            </li>
 
-</ul>
+            <li class="panel-item is-disabled">
+              <div>
+                <div class="panel-img">
+                  <img src="images/コールドブリューコーヒー.svg" alt="">
+                </div>
 
-/* 画像の基準位置 */
-.panel-img {
-    position: relative;
-}
+                <div class="panel-label">
+                  <span>コールドブリュー コーヒー</span>
+                  <span>¥430〜</span>
+                </div>
+              </div>
+            </li>
 
-/* 対象外商品のグレーオーバーレイ */
-.panel-item.is-disabled .panel-img::after {
-    content: "対象外";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(100, 100, 100, 0.4);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* 対象外商品の操作を無効化 */
-.panel-item.is-disabled a {
-    pointer-events: none;
-    cursor: default;
-}
+          </ul>
+        </div>  
 
 
 			  
