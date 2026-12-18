@@ -9,30 +9,49 @@
 </head>
 <body>
 
-ヘッダーのテキストから行こうか。	
- <div class="menu-header-group">
+/* ヘッダー全体 */
+.menu-header-group {
+    width: 100%;
+    background-color: white;
+}
 
-    <header class="menu-header">
-      
-      <!-- ホーム画面に戻るボタン -->
-      <a href="index.html" class="btn-menu-back">
+/* ヘッダー本体 */
+.menu-header {
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
 
-        <!-- 左向き矢印  -->
-        <span class="arrow-icon is-menu-page"></span> 
-      </a>     
+/* 戻るボタン */
+.btn-menu-back {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} 
+/* 左向き矢印 < */
+.arrow-icon.is-menu-page {
+    transform: rotate(-135deg);
+} 
 
-      <div class="menu-title">
-        <h1 class="menu-main-title">メニュー</h1>
+/* ページタイトル */
+.menu-title {
+    text-align: center;
+}
 
-        <!-- 店舗切り替え時にJSで変更 -->
-        <p id="currentStoreName" class="menu-store-name">
-          STARBUCKS COFFEE
-        </p>
-      </div>
-      
-    </header>
-
-  </div>
+.menu-title.h1 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
 
 
 	
