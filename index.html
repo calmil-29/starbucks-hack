@@ -9,86 +9,10 @@
 </head>
 <body>
 
-/* ========================================
-   商品パネルの表示領域
-======================================== */
-
-/* 商品パネル全体：横スクロール領域 */
-.menu-panel-group {
-    display: flex;
-    flex-wrap: nowrap;
-
-    width: 100%;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-}
-
-/* スクロールバーを非表示 */
-.menu-panel-group::-webkit-scrollbar {
-    display: none;
-}
-
-/* 各カテゴリーの商品パネル */
-.menu-panel {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-
-    scroll-snap-align: start;
-}
-
-/* ========================================
-   商品カード一覧
-======================================== */
-
-.panel-grid {
-  display: grid;
-
-  /* 3列に並べる */
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  /* カード同士の間隔 */
-  column-gap: 5px;
-  row-gap: 24px;
-
-  /* ulの初期設定をリセット */
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* 商品名・価格 */
-.panel-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-
-  margin-top: 10px;
-}
-
-/* ========================================
-   商品カード
-======================================== */
-
-.panel-item {
-  min-width: 0;
-}
-
-
-/* 商品画像 */
-.panel-img img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-
-
+                <div class="panel-label">
+                  <span>ブリュード コーヒー</span>
+                  <span>¥380〜</span>
+                </div>
 	
 	
 ♥️ 無代へ渡す用 
