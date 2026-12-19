@@ -9,6 +9,10 @@
 </head>
 <body>
 
+/* ========================================
+   商品パネルの表示領域
+======================================== */
+
 /* 商品パネル全体：横スクロール領域 */
 .menu-panel-group {
     display: flex;
@@ -36,6 +40,56 @@
 
     scroll-snap-align: start;
 }
+
+/* ========================================
+   商品カード一覧
+======================================== */
+
+.panel-grid {
+  display: grid;
+
+  /* 3列に並べる */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  /* カード同士の間隔 */
+  column-gap: 5px;
+  row-gap: 24px;
+
+  /* ulの初期設定をリセット */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 商品名・価格 */
+.panel-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-top: 10px;
+}
+
+/* ========================================
+   商品カード
+======================================== */
+
+.panel-item {
+  min-width: 0;
+}
+
+
+/* 商品画像 */
+.panel-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+
+
+	
 	
 ♥️ 無代へ渡す用 
 
