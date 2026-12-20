@@ -9,59 +9,8 @@
 </head>
 <body>
 
-メニューにはボトムナビ表示させない。
-画面下まで全部深緑、で、パネルが増えても対応できる構成にはしときたい。
-
-body {
-    width: 100%;
-
-    /* ヘッダーと同じ幅に合わせる */
-    max-width: 393px; 
-
-    margin: 0 auto;
-    background-color: var(--stb-white);
-    overflow-x: hidden;
-
-    /* 今後、絶対配置を使うための基本 */
-    position: relative;  
-
-    min-height: 100vh;
-    padding: 0;
-    line-height: 1.5;
-
-    font-family: "Outfit", "Noto Sans JP", sans-serif;
-    font-weight: 400;
-
-    color: var(--stb-black);
-}
-
-.menu-panel-group {
-    display: flex;
-    flex-wrap: nowrap;
-
-    width: 100%;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    background-color: var(--stb-deepgreen);
-}
-
-.menu-panel-group::-webkit-scrollbar {
-    display: none;
-}
-
-.menu-panel {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-
-    scroll-snap-align: start;
-}
-	
+  --stb-green: #00704a;
+  --stb-deepgreen: #103A31;	
 	
 ♥️ 無代へ渡す用 
 
