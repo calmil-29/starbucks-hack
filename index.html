@@ -9,47 +9,69 @@
 </head>
 <body>
 
-
-.category-tab-name が 選択中#fffにならない	
+まずテキストの色と大きさの調整。	
+白だと膨張して見えるから少し調節入れてる。
 	
-/* 日本語カテゴリー名 */
-.category-tab-name {
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: #666;
-}
-
-/* 英語サブタイトル */
-.category-tab-sub {
-    font-size: 10px;
-    line-height: 1.3;
-    color: #888;
-}
-
-/* 選択中のタブ */
-/* ※ 比較材料：チケットページでは、JSで.active 処理 */
-/* ※ チケットページを修正する機会があればCSSに移す価値はあり */
-.category-tab-item input:checked + .category-tab-label {
+/* パネルタイトル */
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
     color: #fff;
-    background-color: var(--stb-deepgreen);
-    border-radius: 999px;
 }
 
-.category-tab-item input:checked + .category-tab-label .category-tab-sub {
-    color: rgba(225, 225, 225, 0.75);
+/* 注釈 */
+.panel-note {
+    font-size: 11px;
+    font-weight: 400;
+    color: #c2c2c2;
 }
 
-？ここ不要になった？	
-/* キーボード操作時のフォーカス表示 */
-/* input:checked：ラジオボタンが選択されている */
-/* +：直後にある兄要素を指定する */
-/* ::after：指定した要素の後ろに装飾を作る */ 
-.category-tab-item input:focus-visible + .category-tab-label {
-    outline: 2px solid var(--stb-green);
-    outline-offset: 3px;
+/* 商品名・価格 */
+.panel-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin-top: 10px;
 }
 
+/* 商品名 */
+.panel-product-name{
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d4d4d4;
+}
+
+/* 価格 */
+.panel-product-price {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fafafa;
+
+    letter-spacing: 0.05em;
+}
+	
+あと、パネル上部に包みなしで置いてる：
+ <h3 class="panel-title">おすすめ</h3>
+ <small class="panel-note">※一部店舗では価格が異なります。</small>
+位置を調整したい場合この2つを<div>で包んで調節するか。パネル部分の箱（.panel-grid）を調節（少し下げる）するか、どうするのが良い？	
+	
+.panel-grid {
+  display: grid;
+
+  /* 2列に並べる */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  /* カード同士の間隔 */
+  column-gap: 5px;
+  row-gap: 24px;
+
+  /* ulの初期設定をリセット */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 	
 	
 ♥️ 無代へ渡す用 
