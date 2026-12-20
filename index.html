@@ -9,15 +9,22 @@
 </head>
 <body>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-  
-  body {
+メニューにはボトムナビ表示させない。
+画面下まで全部深緑、で、パネルが増えても対応できる構成にはしときたい。
+
+body {
     width: 100%;
-    max-width: 393px;
+
+    /* ヘッダーと同じ幅に合わせる */
+    max-width: 393px; 
+
     margin: 0 auto;
     background-color: var(--stb-white);
     overflow-x: hidden;
-    position: relative;
+
+    /* 今後、絶対配置を使うための基本 */
+    position: relative;  
+
     min-height: 100vh;
     padding: 0;
     line-height: 1.5;
@@ -27,6 +34,34 @@
 
     color: var(--stb-black);
 }
+
+.menu-panel-group {
+    display: flex;
+    flex-wrap: nowrap;
+
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    background-color: var(--stb-deepgreen);
+}
+
+.menu-panel-group::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-panel {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+
+    scroll-snap-align: start;
+}
+	
 	
 ♥️ 無代へ渡す用 
 
