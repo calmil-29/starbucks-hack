@@ -9,17 +9,138 @@
 </head>
 <body>
 
-function updateStoreMenu(storeId) {
 
-        const storeContens = document.querySelectorAll('.store-menu-content');
+/* 商品パネル全体：横スクロール領域 */
+.menu-panel-group {
+    display: flex;
+    flex-wrap: nowrap;
 
-        // 各店舗の表示状態を切り替える
-        storeContens.forEach((content) => {
+    width: 100%;
 
-            // 選択した店舗の領域だけ表示する
-            content.hidden = content.dataset.storeContent !== storeId;
-        });
-    }
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+/* スクロールバーを非表示 */
+.menu-panel-group::-webkit-scrollbar {
+    display: none;
+}
+
+/* #storeDrawer = .store-drawer */
+/* ドロワー本体 */
+.store-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+
+  width: 50%;
+  max-width: 420px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background-color: #fff;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  z-index: 1000;
+}
+
+/* ダイアログが開いたときの背景 */
+.store-drawer::backdrop {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ドロワーの内側 */
+.store-drawer-content {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+/* ドロワーのタイトル */
+.store-drawer-heading {
+  margin-bottom: 28px;
+}
+
+.store-drawer-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ドロワー内の店舗ボタン */
+.store-drawer .store-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ドロワー内の各店舗ボタン */
+.btn-drawer-menu-page {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   ドロワーの表示アニメーション
+======================================== */
+
+/* 開いたときに右からスライド */
+.store-drawer[open] {
+  animation: storeDrawerSlideIn 0.3s ease-out;
+}
+
+@keyframes storeDrawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* ========================================
+   スマートフォン対応　
+======================================== */
+
+@media (max-width: 600px) {
+
+  .store-drawer {
+    width: 85%;
+    max-width: none;
+  }
+
+  .store-drawer-content {
+    padding: 28px 20px;
+  }
+
+}
+
+
+/* 動きを減らす設定が有効な場合 */
+@media (prefers-reduced-motion: reduce) {
+
+  .store-drawer[open] {
+    animation: none;
+  }
+
+}
+
+	
 	
 	
 ♥️ 無代へ渡す用 
