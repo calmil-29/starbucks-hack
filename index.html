@@ -10,6 +10,61 @@
 <body>
 
 
+.panel-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin-top: 10px;
+  margin-left: 10px; /* 右にすこし寄せたくて追加 */
+}
+
+
+.panel-grid {
+  display: grid;
+
+  /* 2列に並べる */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  /* カード同士の間隔 */
+  column-gap: 5px;
+  row-gap: 35px;　/* 上下パネルの幅をとりたくて24px→35pxに変更 */
+
+  /* ulの初期設定をリセット */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  padding: 0 12px;
+}
+
+/* 商品画像・枠 */
+.panel-img {
+    display: block;
+    width: 95%; /* 画像が少し小さく感じたので90%→95%に変更 */
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* 商品画像 */
+.panel-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}	
+
+/* 商品名・価格 */
+.panel-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* 読みやすさ調節のため、4px→5pxへ変更 */
+
+  margin-top: 10px;
+  margin-left: 10px;
+}	
+	
 
 	
 	
