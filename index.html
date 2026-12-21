@@ -9,7 +9,17 @@
 </head>
 <body>
 
+function updateStoreMenu(storeId) {
 
+        const storeContens = document.querySelectorAll('.store-menu-content');
+
+        // 各店舗の表示状態を切り替える
+        storeContens.forEach((content) => {
+
+            // 選択した店舗の領域だけ表示する
+            content.hidden = content.dataset.storeContent !== storeId;
+        });
+    }
 	
 	
 ♥️ 無代へ渡す用 
