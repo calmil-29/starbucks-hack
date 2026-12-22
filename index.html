@@ -24,6 +24,23 @@ function updateStoreButtonState(storeId) {
 
     });
 }
+
+// 現在の店舗を変更
+currentStore = selectedStore;
+
+// 店舗選択ボタンの見た目を更新
+updateStoreButtonState(currentStore);
+
+
+// 最初に選択されている店舗のメニューを表示
+updateStoreMenu(currentStore);
+
+// 初期状態の店舗選択ボタンを更新
+updateStoreButtonState(currentStore);
+
+
+
+
 	
 ♥️ 無代へ渡す用 
 
