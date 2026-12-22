@@ -9,10 +9,671 @@
 </head>
 <body>
 
-で。該当しない場合 .panel-heading の下にメッセージを置いてるけど。画面の左右真ん中に置きたい場合、地道にpadding指定？	
-<div class="store-menu-content" data-store-content="regular" hidden>
-  <p class="no-products-message">条件に一致する商品はございません。</p>
-</div>  
+<body class="is-sub-page">
+
+  <main class="product-group"> 
+  
+    <div class="product-inner">
+
+      <!-- メニュー画面に戻るボタン -->
+      <header class="prpduct-header">
+
+        <!-- product_menu.htmlと共通 戻るボタン指定 -->
+        <a href="product_menu.html" class="btn-menu-back">
+          <h1>ブリュード コーヒー</h1>
+
+          <!-- 左向き矢印 < --> 
+          <span class="arrow-icon is-product-page"></span>
+        </a>   
+      </header>  
+      
+      <img src="../images/coffee.png" alt="コーヒー" class="product-img"> 
+
+      <div class="product-item">
+        <p class="product-title">ブリュード コーヒー</p>
+        <p class="product-type">ホット / アイス</p>
+      </div>
+
+      <!-- 金額 -->
+      <div class="product-price-group">
+        <div class="produt-main-price">
+          <span>Tall</span>
+          <span>￥420〜</span> 
+        </div>
+
+          <div class="product-sub-prices">
+            <span>Short￥380〜</span>  
+            <span>Grande￥465〜</span>  
+            <span>Venti®￥510〜</span>
+          </div>
+
+       </div>  
+      
+       <!-- 支払いボタン -->
+       <div class="product-order-options">
+         <button 
+           class="btn btn-register" 
+           data-qr-src="images/QRコード.png"
+           onclick="openProductQrModal(event)"
+         >
+           レジで支払う
+         </button>
+
+         <button class="btn btn-mobile">モバイルオーダーする</button>
+       </div>
+
+       <!-- 注意書き -->
+       <div class="product-notes">
+         <p>・価格は税込価格です。</p>
+         <p>・一部店舗では価格が異なります。</p>
+       </div>
+
+    </div>
+  </main>
+
+  <!--
+  今回の制作対象外：
+  ・商品説明、詳細情報
+  ・アレルゲン・栄養成分情報
+  ・詳細なカスタマイズ機能
+  ・デリバリー案内
+  ・おすすめ情報、最近見た商品
+  -->
+  
+
+  <!--==========================================================================-->
+  <!-- 【第１モーダル】QR拡大モーダル                                              --->
+  <!--==========================================================================-->
+ 
+  <div id="qrModal" class="qr-modal-overlay" onclick="closeQrModal(event)">
+
+    <div class="qr-modal-content">
+
+      <div class="qr-modal-header">
+        <button class="qr-close-btn" onclick="closeQrModal(event)">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="qr-modal-zone">
+
+        <img id="qrModalImg" src="" alt="支払いコード"> 
+
+        <div class="qr-code-toggle-wrapper">
+          <p class="qr-code-toggle">コード番号を表示</p>
+          <span class="qr-arrow-number"></span>
+        </div>
+        
+        <p class="qr-code-number">1234 5678 9101 1121<br>3141 5161 7181 920</p>
+      </div>  
+      
+      <!-- カード選択 --> 
+      <div class="qr-modal-card-zone">
+        <div class="qr-card-meta">
+
+          <!-- 【第１モーダル】オートチャージ保存時に、テキスト（ヒーロー共通クラス）+ 金額の下ラインのカラー変更 --> 
+          <span class="summary-card-text">オートチャージ設定中</span> 
+          
+          <span class="qr-card-name">Starbucks Card</span>
+
+          <div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
+
+            <!-- 金額の下ライン -->
+            <div class="qr-card-balance-line">
+              <span class="qr-card-balance">¥0</span>
+            </div>
+
+            <!-- アロー -->
+            <span class="qr-arrow-balance"></span>
+            
+          </div>
+
+          <!-- アクセス固定日時 -->
+          <time id="qrCardTimestamp"></time>
+        </div>
+
+        <!-- 【第２モーダル】入金設定へ進むためのボタン -->
+        <button class="qr-deposit-btn" onclick="openDepositModal(event)">入金</button>
+
+        <!-- 第１カード選択のドロップダウン -->
+        <div class="qr-card-selector-window">
+          
+          <div class="qr-selector-item" data-change-type="main-card" onclick="switchCard(event)">
+            <div class="card-wrapper">
+
+              <!-- オートチャージが保存されたときの 緑⚫︎バッジ（第２と共通クラス） -->
+              <span class="charge-badge" data-card-type="main"></span>
+
+              <!-- カード画像 --> 
+              <img src="images/my-card-main.svg" class="qr-selector-card-img" alt="メインカード">
+            </div>
+            <div class="qr-selector-card-info">
+              <span class="qr-selector-main-card-balance">¥0</span>
+            </div>
+          </div> 
+
+          <div class="qr-selector-item" data-change-type="sub-card" onclick="switchCard(event)">
+            <div class="card-wrapper">
+
+              <!-- オートチャージが保存されたときの 緑⚫︎バッジ -->
+              <span class="charge-badge" data-card-type="sub"></span>
+
+              <img src="images/my-card-sub.png" class="qr-selector-card-img" alt="サブカード">
+            </div>  
+            <div class="qr-selector-card-info">
+              <span class="qr-selector-sub-card-balance">¥3,500</span>
+            </div>
+          </div> 
+          
+          <!-- 必要に応じて追加 -->
+        </div><!-- .qr-card-selector-window -->   
+
+      </div><!-- .qr-modal-card-zone -->
+
+      <!-- カードデザイン画像 -->
+      <div class="qr-modal-card-graphic">
+        <img id="qrModalCardImg" src="images/starbucks-card-design.png" alt="スタバカードデザイン">
+      </div>
+
+      <!-- 【第１モーダル 下部ナビ】 -->
+      <div class="qr-modal-footer-tabs">
+
+        <!-- ギフトページ -->
+        <button class="qr-tab-item"
+                type="button"
+                onclick="openGiftPage()"
+         >
+
+          <div class="notice-wrapper">
+            <span class="badge">0</span>
+            <span class="notice-dot"></span>
+          </div>  
+
+          <span class="tab-text">eGift</span>
+          <!-- 右向き矢印 -->
+          <span class="arrow-icon"></span>
+
+        </button>
+
+        <!-- 真ん中区切り線 -->
+        <div class="tab-divider"></div> 
+
+        <!--チケットページ -->
+        <button class="qr-tab-item"
+                type="button"
+                onclick="openTicketFromQrModal()"
+         >
+
+          <div class="notice-wrapper">
+            <span class="badge">0</span>
+            <span class="notice-dot"></span>
+          </div>  
+
+          <span class="tab-text">eTicket</span>
+          <!-- 右向き矢印 -->
+          <span class="arrow-icon"></span>
+
+        </button>
+      </div><!-- .qr-modal-footer-tabs -->
+
+    </div><!-- .qr-modal-content -->
+  </div><!-- #qrModal -->
+
+  <!--==========================================================================-->
+  <!--- 【第2モーダル】【入金設定画面】                                            ---> 
+  <!--==========================================================================-->
+
+  <div id="depositModal" class="deposit-modal-overlay" onclick="closeDepositModal(event)">
+    <div class="deposit-modal-content">  
+
+      <!-- 【入金設定画面】 -->
+      <div class="deposit-screen-input">
+        
+        <!-- 【第２モーダル】ヘッダー（バツボタン）-->
+        <div class="deposit-modal-header">
+          <button class="deposit-close-btn" onclick="closeDepositModalForce()"> <!-- ※ CSSバツボタン実装・第１・３も共同？ -->
+            <span></span>
+            <span></span>
+          </button>
+        </div>    
+
+        <!-- 第２ body① -->
+        <div class="deposit-modal-body">
+
+          <!-- 【オートチャージ設定】リアルタイム更新バナー（初期状態は OFF） -->
+          <div class="autocharge-banner-container"> 
+
+            <!--  OFF 状態-->
+            <div class="banner-view-off">  
+              <p class="banner-title">オートチャージ</p>
+              <p class="banner-sub-title">カードの条件を設定</p>
+              <button class="autocharge-input-btn" onclick="openAutochargeModal(event)">設定する</button>
+            </div> 
+
+            <!-- ON 状態 　--> 
+            <div class="banner-view-on">
+              <div class="banner-text">
+                <p class="banner-title">オートチャージ</p> 
+                <p class="autocharge-summary">オートチャージ：¥2,000 入金条件：残高が¥1,000未満</p>
+
+                <!-- 💡オートチャージ保存されたカード画像/名前 --> 
+                <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
+                <span class="summary-card-name">Starbucks Card</span>
+              </div>
+
+              <!-- ON 状態スイッチ（OFF 状態に戻す） -->
+              <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
+                <span class="autocharge-switch-circle"></span>
+              </button> 
+            </div>  
+          </div>   
+
+
+          <!-- 【第２モーダル】設定画面 -->
+          <div class="deposit-menu-list">
+          
+            <!-- 1. 第２「カード選択」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('card', event)">
+
+                <div class="card-wrapper">
+
+                  <!-- 現在選択中カード オートチャージが保存されたときの 緑⚫︎バッジ -->
+                  <span class="charge-badge" id="depositCurrentBadge"></span> 
+
+                  <!-- 第２ カード画像 -->
+                  <img src="images/my-card-main.svg"  id="depositCurrentCardImg" class="selector-card-img" alt="メイン">
+                </div>
+
+                <div class="menu-value-box">
+                  <span class="current-name" id="depositCardName">Starbucks Card</span>
+
+                  <!-- 金額下ライン -->
+				          <div class="deposit-card-balance-line">
+				            <span class="current-value" id="depositCardVal">¥0</span>
+				          </div>	
+
+                  <span class="arrow-balance"></span> 
+                </div>  
+              </div>
+
+              <!-- 第２ カード選択のドロップダウン -->
+              <div class="deposit-selector-window" id="depositCardWindow">
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージが保存されたときの 緑⚫︎バッジ -->
+                    <span class="charge-badge" data-card-type="main"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-main.svg" class="selector-card-img" alt="メイン">
+                  </div>
+                  <span class="deposit-main-card-balance">¥0</span>
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージが保存されたときの 緑⚫︎バッジ -->
+                    <span class="charge-badge" data-card-type="sub"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-sub.png" class="selector-card-img" alt="サブ">
+                  </div>
+                  <span class="deposit-sub-card-balance">¥3,500</span>
+                </div>
+                
+              </div>
+            </div> 
+
+             <!-- 2. 「入金額」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('amount', event)">
+                <span class="menu-label">入金額</span>
+                <div class="menu-value-box">
+                  <span class="current-value">¥1,000</span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- 「入金額選択のドロップダウン」 -->
+              <div class="deposit-selector-window" id="depositAmountWindow">
+
+                <!-- プリセット金額 -->
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 1000, event)">¥1,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 3000, event)">¥3,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 5000, event)">¥5,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 10000, event)">¥10,000</div>
+ 
+                <!-- 手動入力画面を開く -->
+                <div class="deposit-selector-item" onclick="openCustomAmountModal(event)">
+                  金額を入力
+                </div>
+              </div>
+
+            </div><!--「入金額」 .deposit-menu-item --> 
+          
+            <!-- 3. 「支払い方法」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('method', event)">
+                <span class="menu-label">支払い方法</span>
+                <div class="menu-value-box">
+                  <span class="current-value">未登録</span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- 「支払い方法選択のドロップダウン」 -->
+              <div class="deposit-selector-window" id="depositMethodWindow">
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'Apple Pay', event)">Apple Pay</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'PayPay', event)">PayPay</div>
+              </div>
+            </div>
+
+          </div> <!-- .deposit-menu-list -->
+          
+          <!-- 【設定画面】「次へ」ボタン -->
+          <button class="deposit-next-step-btn" onclick="goToDepositConfirm(event)">次へ</button> 
+
+        </div><!-- .deposit-modal-body ①-->    
+      </div><!-- .deposit-screen-input -->  
+        
+      <!-- 第２モーダル【確認画面】-->
+      <div class="deposit-screen-confirm">
+
+        <!-- 【確認画面】のヘッダー（バツボタン）　-->
+        <div class="deposit-modal-header">
+          <button class="deposit-close-btn" onclick="closeDepositModalForce()">
+            <span></span>
+            <span></span>
+          </button>
+        </div>  
+
+        <div class="deposit-modal-body"><!-- body② -->   
+        
+            <p class="confirm-intro-title">以下の内容で入金します</p>
+
+            <div class="confirm-receipt-card">
+              <div class="receipt-row">
+                <span class="receipt-label">入金先カード</span>
+                <span class="receipt-value" id="confirmCard">--</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">支払い方法</span>
+                <span class="receipt-value" id="confirmMethod">--</span>
+              </div>
+            </div> 
+            
+            <!-- 【入金確定ボタン】 -->
+            <button class="final-deposit-submit-btn" id="finalDepositBtn">¥1,000 入金する</button> <!-- ⭐️！ここの入金の数字の入れ方もJSに沿った書き方にする？ -->
+            
+            <!-- 【キャンセルボタン】 -->
+            <button class="confirm-back-btn" onclick="closeDepositModalForce()">キャンセル</button>
+            
+        </div><!-- .deposit-modal-body ②-->
+
+      </div><!-- .deposit-screen-confirm -->
+
+      <!-- 手動入力画面 -->
+    <div class="custom-amount-modal" id="customAmountModal">
+
+      <!-- ヘッダー -->
+      <div class="custom-modal-header">
+        <button class="custom-close-btn" onclick="closeCustomAmountModal(event)">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="custom-amount-body">
+
+        <!-- 入力金額の表示 -->
+        <p id="customAmountDisplay">¥0</p>
+
+        <!-- 注意書き -->
+        <p id="customAmountGuide">
+          入金額は¥1,000以上を設定してください。
+        </p>
+
+        <!-- 金額入力 -->
+        <input
+          type="number"
+          id="depositCustomAmount"
+          min="1000"
+          max="30000"
+          step="1"
+          inputmode="numeric"
+          placeholder="金額を入力"
+          oninput="updateCustomAmount()"
+        >
+
+        <!-- 完了ボタン -->
+        <button
+          type="button"
+          id="customAmountSubmitBtn"
+           class="custom-submit-btn"
+          onclick="submitCustomAmount(event)"
+          disabled
+        >
+          完了
+        </button>
+
+      </div>
+
+    </div><!-- 「手動入力画面」.custom-amount-modal -->
+
+    </div><!-- .deposit-modal-content -->
+
+  </div><!-- #depositModal -->
+
+  <!--==========================================================================-->
+  <!-- 【第３モーダル】【オートチャージ設定】                                       --->
+  <!--==========================================================================--> 
+
+  <div id="autochargeModal" class="autocharge-modal-overlay" onclick="closeAutochargeModal(event)">
+    <div class="autocharge-modal-content">
+
+      <!-- 【オートチャージ設定画面】 -->
+      <div class="autocharge-screen-input">
+      
+        <!-- オートチャージ【設定画面】ヘッダー 【バツボタン】-->
+        <div class="autocharge-modal-header">
+          <button class="autocharge-close-btn" onclick="closeAutochargeModalForce()">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="autocharge-modal-body"><!-- body ① --> 
+        
+          <!-- autocharge-summar の id autoSummaryText は削除 -->
+          <p class="autocharge-title">オートチャージ</p>
+          <p class="autocharge-summary">オートチャージ：¥2,000 入金条件：残高が¥1,000未満</p>
+        
+          <!-- 各種設定メニュー一覧 -->
+          <div class="autocharge-menu-list">
+          
+            <!-- 1. オートチャージ「カード選択」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleAutochargeWindow('card', event)">
+                <!-- カード画像 -->
+                <img src="images/my-card-main.svg" id="autochargeCurrentCardImg" class="selector-card-img"  alt="メイン">
+
+                <div class="menu-value-box">
+                  <span class="current-value" id="autoCardVal">Starbucks Card ¥0</span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- オートチャージ「カード選択のドロップダウン」 -->
+              <div class="deposit-selector-window" id="autochargeCardWindow">
+                <p class="deposit-selector-title">カードを選択</p>
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+                  <img src="images/my-card-main.svg" alt="メイン" class="selector-card-img">
+                  <span class="autocharge-main-card-balance">¥0</span>
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <img src="images/my-card-sub.png" alt="サブ" class="selector-card-img">
+                  <span class="autocharge-sub-card-balance">¥3,500</span>
+                </div>
+              </div>
+            </div> 
+
+            <!-- 2. オートチャージ「入金額」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleAutochargeWindow('amount', event)">
+                <span class="menu-label">入金額</span>
+                <div class="menu-value-box">
+                  <span 
+                      class="current-value autocharge-value-amount"
+                      id="autoAmountVal">
+                      ¥2,000
+                  </span>
+
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- オートチャージ「入金額用のドロップダウン」 -->
+              <div class="deposit-selector-window" id="autochargeAmountWindow">
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 2000, event)">¥2,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 3000, event)">¥3,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 5000, event)">¥5,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 10000, event)">¥10,000</div>
+              </div>
+            </div> 
+          
+          
+            <!-- オートチャージ「入金条件」 -->  
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleAutochargeWindow('condition', event)">
+                <span class="menu-label">入金条件</span>
+                <div class="menu-value-box">
+                  <span class="current-value autocharge-value-condition" 
+                        id="autoConditonVal">
+                        ¥1,000
+                  </span>
+
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+           
+              <!-- オートチャージ「入金条件のドロップダウン」 -->
+              <div class="deposit-selector-window" id="autochargeConditionWindow">
+
+                <!-- 選択肢をタップしたら、目印の数字をJSに送る -->
+                <div class="deposit-selector-item" onclick="selectDepositOption('condition', 1000, event)">
+                  <span>¥1,000</span>
+                </div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('condition', 3000, event)">
+                  <span>¥3,000</span>
+                </div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('condition', 5000, event)">
+                  <span>¥5,000</span>
+                </div>
+              </div> 
+
+              <!--  入力条件への「注意書きメッセージ」「注意アイコン」 -->
+              <div class="error-message-box" id="autoErrorMessage" style="display: none;">
+                <p class="error-text">入金額は入金条件の金額以上に設定してください</p>  
+              </div> 
+            </div>
+           
+        
+            <!-- 3. オートチャージ「支払い方法」 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleAutochargeWindow('method', event)">
+                <span class="menu-label">支払い方法</span>
+                <div class="menu-value-box">
+                  <span class="current-value autocharge-value-method" 
+                        id="autoMethodval">
+                        未登録
+                  </span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- オートチャージ「支払い方法のドロップダウン」 -->
+              <div class="deposit-selector-window" id="autochargeMethodWindow">
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'Apple Pay', event)">Apple Pay</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'PayPay', event)">PayPay</div>
+              </div>
+            </div>
+
+          </div><!-- .autocharge-menu-list -->  
+
+          <!-- オートチャージ【設定画面】「次へ」ボタン -->
+          <button class="deposit-next-stop-btn autocharge-next-btn" onclick="goToAutochargeConfirm(event)">次へ</button> 
+
+        </div><!-- .autocharge-modal-body ① -->  
+      </div><!-- .autocharge-screen-input 【設定画面】 -->
+        
+      <!--オートチャージ【確認画面】-->
+      <div class="autocharge-screen-confirm">
+
+        <!-- オートチャージ【確認画面】のヘッダー（バツボタン） -->
+        <div class="autocharge-modal-header">
+          <button class="autocharge-close-btn" onclick="closeAutochargeModalForce()">
+            <span></span>
+            <span></span>
+          </button>
+        </div>  
+
+        <div class="autocharge-modal-body"><!-- body ② -->   
+
+          <p class="autocharge-title">オートチャージ</p>
+          <p class="autocharge-summary">¥2,000（入金条件：残高が¥1,000未満）</p>
+
+          <div class="confirm-receipt-card">
+            <div class="receipt-row">
+              <span class="receipt-label">入金先カード</span>
+              <span class="receipt-value" id="autoConfirmCard">--</span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="receipt-label">入金額</span>
+              <span class="receipt-value autocharge-value-amount"
+                       id="autoConfirmAmount">
+                       ¥2,000
+              </span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="receipt-label">入金条件</span>
+              <span class="receipt-value autocharge-value-condition"
+                    id="autoConfirmCondition">
+                    ¥1,000
+              </span>
+            </div>
+            
+            <div class="receipt-row">
+              <span class="receipt-label">支払い方法</span>
+              <span class="receipt-value  autocharge-value-method" 
+                    id="autochargeconfirmMethod">
+                    未登録
+              </span>
+            </div>
+
+            <!-- オートチャージ【入金設定確定ボタン】 -->
+            <button class="final-deposit-submit-btn" id="autochargeSaveBtn" onclick="executeAutochargeSave(event)">保存</button>
+
+            <!-- オートチャージ【キャンセルボタン】 -->
+            <button class="confirm-back-btn" onclick="closeAutochargeModalForce()">キャンセル</button>
+          </div><!-- confirm-receipt-card -->  
+        
+        </div><!-- .autocharge-modal-body ② -->  
+      </div><!-- .autocharge-screen-confirm 【確認画面】 -->
+
+    </div><!-- .autocharge-modal-content --> 
+  </div><!-- #autochargeModal .autocharge-modal-overlay-->
+
+
+  
+<script src="product_detail.js"></script>  
+</body>
 	
 ♥️ 無代へ渡す用 
 
