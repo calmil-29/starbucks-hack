@@ -9,7 +9,21 @@
 </head>
 <body>
 
-    
+    // 店舗選択ボタンの選択状態を更新する関数
+function updateStoreButtonState(storeId) {
+
+    const storeButtons = document.querySelectorAll("[data-store]");
+
+    storeButtons.forEach((button) => {
+
+        const isSelected = button.dataset.store === storeId;
+
+        button.classList.toggle("is-selected", isSelected);
+
+        button.setAttribute("aria-pressed", String(isSelected));
+
+    });
+}
 	
 ♥️ 無代へ渡す用 
 
