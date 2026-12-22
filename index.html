@@ -9,34 +9,114 @@
 </head>
 <body>
 
-    // 店舗選択ボタンの選択状態を更新する関数
-function updateStoreButtonState(storeId) {
-
-    const storeButtons = document.querySelectorAll("[data-store]");
-
-    storeButtons.forEach((button) => {
-
-        const isSelected = button.dataset.store === storeId;
-
-        button.classList.toggle("is-selected", isSelected);
-
-        button.setAttribute("aria-pressed", String(isSelected));
-
-    });
+フルパネルの未選択、background-color: transparent; を指定する必要ある？あと、　ドロワーは未選択にもピルがあるのがわかる見せ方だけど、これフルパネルには必要？それこそ未選択にはすりガラス風ピル使うとか？それかシンプルに白文字だけのままにするか。
+/* フルパネル：未選択 */
+.btn-menu-page {
+    background-color: transparent;
+    color: #fff;
+    border-radius: 999px;
 }
 
-// 現在の店舗を変更
-currentStore = selectedStore;
+/* フルパネル：選択中 */
+.btn-menu-page.is-selected {
+    background-color: #fff;
+    color: var(--stb-deepgreen);
+}
 
-// 店舗選択ボタンの見た目を更新
-updateStoreButtonState(currentStore);
+/* ドロワー：未選択 */
+.btn-drawer-menu-page {
+  background-color: rgba(225, 225, 225, 0.45);
+  color: var(--stb-deepgreen);
+  border-radius: 999px;
+}
+
+/* ドロワー：選択中 */
+.btn-drawer-menu-page.is-selected {
+    background-color: var(--stb-deepgreen);
+    color: #fff;
+}
+
+	
+"select"も商品パネル（.menu-panel-group）の中だし、と思ったけど、店舗選択限定の.store-selection-view で指定してなかった。店舗選択以外は共通.panel-grid でgrid-template-columns: repeat(2, minmax(0, 1fr));指定してたんだった。で、店舗限定用に flex-direction: column; 等の指定はどこにするんだっけ？.store-selection-view ？
+
+/* 商品パネル全体：横スクロール領域 */
+.menu-panel-group {
+    display: flex;
+    flex-wrap: nowrap;
+
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+/* スクロールバーを非表示 */
+.menu-panel-group::-webkit-scrollbar {
+    display: none;
+}
+
+/* 各カテゴリーの商品パネル */
+.menu-panel {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+
+    scroll-snap-align: start;
+}
 
 
-// 最初に選択されている店舗のメニューを表示
-updateStoreMenu(currentStore);
+	
+  <section 
+      id="select" 
+      class="menu-panel"
+      aria-labelledby="TabSelect"
+    >
 
-// 初期状態の店舗選択ボタンを更新
-updateStoreButtonState(currentStore);
+      <!-- 共通タイトル -->
+       <div class="panel-heading">
+        <h3 class="panel-title">取り扱い店舗</h3>
+        <small class="panel-note">※一部店舗では価格が異なります。</small>
+      </div>   
+
+      <!-- 店舗選択画面 -->
+      <div class="store-selection-view"
+           data-store-entry>
+          
+        <div class="store-buttons-wrapper">
+	    
+          <button class="btn-menu-page" type="button" data-store="regular">
+            STARBUCKS COFFEE
+          </button>
+
+          <button class="btn-menu-page" type="button" data-store="reserve-cafe">
+            STARBUCKS RESERVE® Cafe
+          </button>
+
+          <button class="btn-menu-page" type="button" data-store="reserve-bar">
+            STARBUCKS RESERVE® BAR
+          </button>
+
+          <button class="btn-menu-page" type="button" data-store="reserve-store">
+            STARBUCKS RESERVE® STORE
+          </button>
+
+          <button class="btn-menu-page" type="button" data-store="roastery">
+            STARBUCKS RESERVE® ROASTERY TOKYO
+          </button>
+
+          <button class="btn-menu-page" type="button" data-store="tea-cafe">
+            STARBUCKS Tea & Cafe
+          </button>
+
+        </div><!-- .store-buttons-wrapper -->
+
+      </div><!-- .store-selection-view data-store-entry -->
+
+    </section><!-- #select -->  
+	
 
 
 
