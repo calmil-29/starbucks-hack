@@ -9,36 +9,58 @@
 </head>
 <body>
 
-/* ドロワー画面 */
-.store-drawer {
-    position: fixed;
-    inset: 0 0 0 auto;
+.btn-menu-page,
+.btn-drawer-menu-page {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
 
-    width: 50%;
-    max-width: 420px;
-    height: 100vh;
-    height: 100dvh;
-    max-height: none;
-
-    margin: 0;
-    padding: 0;
+    padding: 10px;
     border: none;
+    border-radius: 999px;
 
-    background-color: rgba(235, 240, 237, 0.58);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    z-index: 1000;
+    font-size: 15px;
+    text-align: left;
 }
 
-/* 開いたときの背景 */
-.store-drawer::backdrop {
+/* ========================================
+   フルパネル：#select
+======================================== */
+
+/* 店舗選択画面 */
+.store-selection-view {
+    padding: 15px 3px 32px;
+}
+
+/* ボタンの一覧 */
+.store-selection-view .store-buttons-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 店舗選択ボタン */
+.store-selection-view .btn-menu-page {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+/* 未選択の店舗 */
+.btn-menu-page {
     background-color: transparent;
+    color: #fff;
 }
 
+/* 選択中の店舗 */
+.btn-menu-page.is-selected {
+    background-color: #fff;
+    color: var(--stb-deepgreen);
+}
+
+	
 
 	
 ♥️ 無代へ渡す用 
