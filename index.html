@@ -9,56 +9,31 @@
 </head>
 <body>
 
-.btn-menu-page,
-.btn-drawer-menu-page {
-    display: flex;
-    width: 100%;
-    box-sizing: border-box;
+// 選択中の店舗ボタンを更新
+function updateSelectedStoreButtons(storeId) {
+    const storeButtons = document.querySelectorAll("[data-store]");
 
-    padding: 10px;
-    border: none;
-    border-radius: 999px;
-
-    font-size: 15px;
-    text-align: left;
+    storeButtons.forEach((button) => {
+        button.classList.toggle(
+            "is-selected",
+            button.dataset.store === storeId
+        );
+    });
 }
 
-/* ========================================
-   フルパネル：#select
-======================================== */
 
-/* 店舗選択画面 */
-.store-selection-view {
-    padding: 15px 3px 32px;
-}
+updateStoreMenu(currentStore);
 
-/* ボタンの一覧 */
-.store-selection-view .store-buttons-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
 
-/* 店舗選択ボタン */
-.store-selection-view .btn-menu-page {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 20px;
-    font-size: 15px;
-}
+updateStoreMenu(currentStore);
+updateSelectedStoreButtons(currentStore);
 
-/* 未選択の店舗 */
-.btn-menu-page {
-    background-color: transparent;
-    color: #fff;
-}
+currentStore = selectedStore;
+currentStoreName.textContent = selectedStoreName;
+updateStoreMenu(currentStore);
 
-/* 選択中の店舗 */
-.btn-menu-page.is-selected {
-    background-color: #fff;
-    color: var(--stb-deepgreen);
-}
+
+updateSelectedStoreButtons(currentStore);
 
 	
 
