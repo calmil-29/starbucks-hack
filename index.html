@@ -9,8 +9,125 @@
 </head>
 <body>
 
+/* 店舗選択画面 */
+.store-selection-view {
+    padding: 0 24px 32px;
+}
 
+/* 店舗選択ボタンの一覧 */
+.store-selection-view .store-buttons-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* 文字を大きくしたので幅もすこし広めに */
 
+    text-align: left;
+}
+
+/* 店舗選択ボタン */
+.store-selection-view .btn-menu-page {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;  /* ピルの調節ここでいい？ */
+    font-size: 15px; /* 大きくした */
+}	
+
+ドロワーの方は現状こう
+
+/* ドロワー画面 */
+.store-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+
+  width: 50%;
+  max-width: 420px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  background-color: rgba(225, 225, 225, 0.75);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  z-index: 1000;
+}
+
+/* ダイアログが開いたときの背景 */
+.store-drawer::backdrop {
+  background-color: transparent;
+}
+
+.store-drawer-content {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.store-drawer .store-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ドロワーのタイトル */
+.store-drawer-heading {
+  margin-bottom: 28px;
+}
+
+.store-drawer-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* 店舗選択ボタン */
+.store-drawer-content .btn-drawer-menu-page {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 15px;
+}
+
+ボタンは選択/未選択時用にカラーだけに分けてるけど。.store-drawer-content .btn-drawer-menu-page　とかにまとめた方がいい？
+
+/* フルパネル：未選択 */
+.btn-menu-page {
+    background-color: transparent;
+    color: #fff;
+    border-radius: 999px;
+}
+
+/* フルパネル：選択中 */
+.btn-menu-page.is-selected {
+    background-color: #fff;
+    color: var(--stb-deepgreen);
+    font-weight: 700;
+}
+
+/* ドロワー：未選択 */
+.btn-drawer-menu-page {
+  background-color: rgba(225, 225, 225, 0.45);
+  color: var(--stb-deepgreen);
+  border-radius: 999px;
+}
+
+/* ドロワー：選択中 */
+.btn-drawer-menu-page.is-selected {
+    background-color: var(--stb-deepgreen);
+    color: #fff;
+}	
+	
 
 
 
