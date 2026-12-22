@@ -9,106 +9,97 @@
 </head>
 <body>
 
-パネルとドロワーと微妙に違う構成なんだけど、どこをどう共通化、個別化すべき？	
- <div class="menu-panel-group">
-<!--　カテゴリー別商品パネルが並ぶ -->
-	 
-    <!-- 店舗選択のフルパネル -->
-    <section 
-      id="select" 
-      class="menu-panel"
-      aria-labelledby="TabSelect"
-    >
+.store-drawer-content .btn-drawer-menu-page　の　padding: 10px 20px; font-size: 12px; font-weight: 500; いじってるけど、なんか見にくい。なんかしっくりこない。背景をもう少し透明化に近づけて、洗練さと見やすさを両立させたい。あと、ピルで未選択まで囲んでるのが野暮ったく感じる原因かな？
 
-      <!-- 共通タイトル -->
-       <div class="panel-heading">
-        <h3 class="panel-title">取り扱い店舗</h3>
-        <small class="panel-note">※一部店舗では価格が異なります。</small>
-      </div>   
+あと、ドロワーの全体のCSSはこれで問題ない？
 
-      <!-- 店舗選択画面 -->
-      <div class="store-selection-view"
-           data-store-entry>
-          
-        <div class="store-buttons-wrapper">
-	    
-          <button class="btn-menu-page" type="button" data-store="regular">
-            STARBUCKS COFFEE
-          </button>
+/* ドロワー画面 */
+.store-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
 
-          <button class="btn-menu-page" type="button" data-store="reserve-cafe">
-            STARBUCKS RESERVE® Cafe
-          </button>
+  width: 50%;
+  max-width: 420px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
 
-          <button class="btn-menu-page" type="button" data-store="reserve-bar">
-            STARBUCKS RESERVE® BAR
-          </button>
+  margin: 0;
+  padding: 0;
+  border: none;
 
-          <button class="btn-menu-page" type="button" data-store="reserve-store">
-            STARBUCKS RESERVE® STORE
-          </button>
+  background-color: rgba(225, 225, 225, 0.75);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 
-          <button class="btn-menu-page" type="button" data-store="roastery">
-            STARBUCKS RESERVE® ROASTERY TOKYO
-          </button>
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
-          <button class="btn-menu-page" type="button" data-store="tea-cafe">
-            STARBUCKS Tea & Cafe
-          </button>
+  z-index: 1000;
+}
 
-        </div><!-- .store-buttons-wrapper -->
+/* 開いたときの背景 */
+.store-drawer::backdrop {
+  background-color: transparent;
+}
 
-      </div><!-- .store-selection-view data-store-entry -->
+.store-drawer .store-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-    </section><!-- #select -->  
-      
-  </div><!-- .menu-panel-group -->
+/* ドロワーのタイトル */
+.store-drawer-heading {
+  margin-bottom: 28px;
+}
 
-  <dialog
-    id="storeDrawer"
-    class="store-drawer"
-    closedby="any"
-    aria-labelledby="storeDrawerTitle"
-  >
+.store-drawer-heading h2 {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
 
-    <div class="store-drawer-content">
+/* 店舗選択ボタン */
+.store-drawer-content .btn-drawer-menu-page {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+ 
+.store-drawer-content {
+  display: flex;
+  flex-direction: column;
 
-      <!-- タイトル -->
-      <div class="store-drawer-heading">
-        <h2 id="storeDrawerTitle">店舗を選択</h2>
-      </div>
+  min-height: 100%;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
 
-      <div class="store-buttons-wrapper">
+/* ドロワー内のボタン一覧 */
+.store-drawer-content .store-buttons-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
-        <button class="btn-drawer-menu-page" type="button" data-store="regular">
-          STARBUCKS COFFEE
-        </button>
+/* ボタン */
+/* 未選択 */
+.btn-drawer-menu-page {
+  background-color: rgba(225, 225, 225, 0.45);
+  color: var(--stb-deepgreen);
+  border-radius: 999px;
+}
 
-        <button class="btn-drawer-menu-page" type="button" data-store="reserve-cafe">
-          STARBUCKS RESERVE® Cafe
-        </button>
-
-        <button class="btn-drawer-menu-page" type="button" data-store="reserve-bar">
-          STARBUCKS RESERVE® BAR
-        </button>
-
-        <button class="btn-drawer-menu-page" type="button" data-store="reserve-store">
-          STARBUCKS RESERVE® STORE
-        </button>
-
-        <button class="btn-drawer-menu-page" type="button" data-store="roastery">
-          STARBUCKS RESERVE® ROASTERY TOKYO
-        </button>
-
-        <button class="btn-drawer-menu-page" type="button" data-store="tea-cafe">
-          STARBUCKS Tea & Cafe
-        </button>
-
-      </div><!-- .store-buttons-wrapper -->
-
-    </div><!-- .store-drawer-content -->
-
-  </dialog><!-- #storeDrawer -->
+/* 選択中 */
+.btn-drawer-menu-page.is-selected {
+    background-color: var(--stb-deepgreen);
+    color: #fff;
+}
 	
 
 
