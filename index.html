@@ -9,98 +9,35 @@
 </head>
 <body>
 
-.store-drawer-content .btn-drawer-menu-page　の　padding: 10px 20px; font-size: 12px; font-weight: 500; いじってるけど、なんか見にくい。なんかしっくりこない。背景をもう少し透明化に近づけて、洗練さと見やすさを両立させたい。あと、ピルで未選択まで囲んでるのが野暮ったく感じる原因かな？
-
-あと、ドロワーの全体のCSSはこれで問題ない？
-
 /* ドロワー画面 */
 .store-drawer {
-  position: fixed;
-  inset: 0 0 0 auto;
+    position: fixed;
+    inset: 0 0 0 auto;
 
-  width: 50%;
-  max-width: 420px;
-  height: 100vh;
-  height: 100dvh;
-  max-height: none;
+    width: 50%;
+    max-width: 420px;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
 
-  margin: 0;
-  padding: 0;
-  border: none;
+    margin: 0;
+    padding: 0;
+    border: none;
 
-  background-color: rgba(225, 225, 225, 0.75);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+    background-color: rgba(235, 240, 237, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
-  overflow-y: auto;
-  overscroll-behavior: contain;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 
-  z-index: 1000;
+    z-index: 1000;
 }
 
 /* 開いたときの背景 */
 .store-drawer::backdrop {
-  background-color: transparent;
+    background-color: transparent;
 }
-
-.store-drawer .store-buttons-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* ドロワーのタイトル */
-.store-drawer-heading {
-  margin-bottom: 28px;
-}
-
-.store-drawer-heading h2 {
-  margin: 0;
-  padding-left: 20px;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-/* 店舗選択ボタン */
-.store-drawer-content .btn-drawer-menu-page {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 20px;
-    font-size: 12px;
-    font-weight: 500;
-}
- 
-.store-drawer-content {
-  display: flex;
-  flex-direction: column;
-
-  min-height: 100%;
-  padding: 32px 24px;
-  box-sizing: border-box;
-}
-
-/* ドロワー内のボタン一覧 */
-.store-drawer-content .store-buttons-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-/* ボタン */
-/* 未選択 */
-.btn-drawer-menu-page {
-  background-color: rgba(225, 225, 225, 0.45);
-  color: var(--stb-deepgreen);
-  border-radius: 999px;
-}
-
-/* 選択中 */
-.btn-drawer-menu-page.is-selected {
-    background-color: var(--stb-deepgreen);
-    color: #fff;
-}
-	
 
 
 	
