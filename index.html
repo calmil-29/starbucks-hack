@@ -9,37 +9,13 @@
 </head>
 <body>
 
-先に修正なしのCSSのまま、HTMLの方を商品メニュー同様に、aタグから出せばいいんじゃ？でも、これだと、商品名・種類は、ヘッダー内に収まったけど。.btn-menu-back,.arrow-icon-leftがズレたままになる。もしかして、矢印やバツボタンを共通はおすすではない？共通をするにしても、形を作るだけが良かったり？
-
-<body class="is-product-page">
-
-  <main class="product-group"> 
-  
-    <div class="product-inner">
-
-      <div class="product-header-group">
-        <header class="product-header">
-
-          <!-- メニュー画面に戻るボタン -->
-          <!-- 共通：.btn-menu-back --> 
-          <a href="product_menu.html" class="btn-menu-back">
-
-            <!-- 共通：左向き矢印 < -->
-            <span class="arrow-icon-left is-product-page"></span>
-          </a>  
-          
-            <!-- 商品名・種類 -->
-            <div class="product-header-text">
-              <h1 class="product-title">ブリュード コーヒー</h1>
-              <small class="product-note">ホット / アイス</small>
-            </div>
-        </header>
-      </div>
-
-     <!-- 以下省略 -->	
-
-/* 戻るボタン */
-.btn-menu-back {
+できた。
+ボタンの配置・クリック領域担当も、.btn-menu-back-product,btn-menu-back-menu　に分けた。
+で、今、
+left: 16px;　top: 50%;　transform: translateY(-50%); 	
+で位置を調節してるけど、transform: translateY(-50%); なしで位置調整した方が良さげ？
+/* ボタン：クリック領域 */
+.btn-menu-back-product {
     position: absolute;
 
     display: flex;
@@ -51,66 +27,8 @@
     
     left: 16px;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-50%); 
 } 
-
-/* 左向き矢印 < */
-.arrow-icon-left {
-    display: inline-block;
-    
-    width: 10px;
-    height: 10px;
-
-    border-top: 1px solid #696969;
-    border-right: 1px solid #696969;
-
-    transform: rotate(45deg);
-
-    /* 左向き */
-    transform: rotate(-135deg);
-
-    pointer-events: none; 
-} 
-
-/* ヘッダー全体 */
-.product-header-group {
-    width: 100%;
-    background-color: #fff;
-}
-
-/* ヘッダー本体 */
-.product-header {
-    display: flex; 
-    width: 100%;
-    height: 64px;
-    align-items: center;
-    justify-content: center;
-}
-
-/*　商品名・種類をまとめる　*/
-.product-header-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-}
-
-/* ページタイトル */
-.product-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: #222
-}
-
-.product-note {
-   margin: 0;
-   font-size: 12px;
-   line-height: 1.3;
-   color: #666;
-}
-	
 	
         
 
