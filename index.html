@@ -9,6 +9,71 @@
 </head>
 <body>
 
+まずヘッダー部分。.product-title,.product-note ここもdivで包んだ方がいい？aに入れているからかな？文字が縦になってる。
+	
+
+<body class="is-product-page">
+
+  <main class="product-group"> 
+  
+    <div class="product-inner">
+
+	 <!-- .product-header-groupを追加したけど、いる？-->	
+      <div class="product-header-group">
+        <header class="product-header">
+
+          <!-- メニュー画面に戻るボタン -->
+          <!-- 共通：戻るボタン --> 
+          <a href="product_menu.html" class="btn-menu-back">
+            <h1 class="product-title">ブリュード コーヒー</h1>
+            <small class="product-note">ホット / アイス</p>　<!-- 追加 -->
+
+            <!-- 共通：左向き矢印 < -->
+            <span class="arrow-icon-left is-product-page"></span>
+          </a>   
+        </header>
+      </div>    
+
+	...	
+
+
+	
+/* ヘッダー全体 */
+.product-header-group {
+    width: 100%;
+    background-color: white;
+}
+
+/* ヘッダー本体 */
+.product-header {
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* 共通：ページタイトル */
+.product-title,
+.product-note {
+    margin: 0;
+    text-align: center;
+    color: #222
+}
+
+/* ページタイトル */
+.product-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.product-note {
+   font-size: 12px;
+}
+
+		
 
 	
 ♥️ 無代へ渡す用 
