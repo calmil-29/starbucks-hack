@@ -9,116 +9,71 @@
 </head>
 <body>
 
-とりま、
-	
-/* ========================================
-   商品情報エリア（.product-info） 
-======================================== */
-
-/* 商品画像 */
-.product-img {
-  display: block;
-  width: 100%;
-  height: auto;
+教えるの忘れてた、全体共通CSS。margin: 0　にしてある。これほぼ活かせず１回ずつ書いてる箇所多そう。ま、まずは、いっか。	
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.product-info {
-    display: flex;
-    flex-direction: column;
+html {
+    background-color: #cccccc;     /* bodyの外側の色 */
+    overflow-x: hidden;
+}
 
+body {
     width: 100%;
-    box-sizing: border-box;
 
-    padding: 24px 20px 32px;
+    /* ヘッダーと同じ幅に合わせる */
+    max-width: 393px; 
 
-    gap: 24px;
+    margin: 0 auto;
+    background-color: var(--stb-white);
+    overflow-x: hidden;
 
-    background-color: var(--stb-deepgreen);
-}
+    /* 今後、絶対配置を使うための基本 */
+    position: relative;  
 
-/* 商品名・種類の配置 */
-.product-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    color: #fff;
-}
+    min-height: 100vh;
+    padding: 0;
+    line-height: 1.5;
 
-/* 商品名 */
-.product-name {
-	margin-left: -3px;　/*ここだけ少し左にずらしたかったんだけど、-指定はあり？*/
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* 種類 */
-.product-type {
-    font-size: 13px;
-}
-
-/* 金額の配置 */
-.product-price-group {
-    display: flex;
-    flex-direction: column;
-    align-items: baseline;
-    gap: 8px;
-}
-
-/* メイン金額 */
-.product-main-price {
-    display: flex;
-    align-items: baseline;
-    font-size: 20px;
-    font-weight: 600;
-    color: #fff;
-    gap: 8px;
-}
-
-/* サブ金額 */
-.product-sub-prices {
-    display: flex;
-    justify-content: flex-start;
-    gap: 16px;
-    font-size: 14px;
-    color: #fff;
-    
-}
-
-/* 支払いボタンの配置 */
-.product-order-options {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-}
-
-/* 支払いボタン */
-.btn {
-    color: #fff;
-    background-color: #00A862;
-    border-radius: 999px;
-    
-    width: 55%;　/* 同じ大きさのピルにしたい場合ここで調節？ */
-    max-width: 100%;
-    box-sizing: border-box;
-
-    padding: 12px 20px;
-    border: none;
-
-    font-weight: 600;
-}    
-
-/* 注釈 */
-.product-notes {
-    /* ボタンとの距離 */
-    margin-top: 30px;  /* .product-order-groupでgap指定のがいい？ */
-    
-    font-size: 11px;
+    font-family: "Outfit", "Noto Sans JP", sans-serif;
     font-weight: 400;
-    color: #aebfb7;
+
+    color: var(--stb-black);
 }
 
+html, body {
+    width: 100%;
+    overflow-x: hidden;     /* 横揺れ防止 */
+    position: relative;
+}
 
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    box-sizing: border-box;
+    appearance: none;     /* スマホ（iPhone等）独自のボタン装飾や余白を完全にリセットする */
+    cursor: pointer;
+}
+
+で、次。
+.btn-mobile	に対して、
+<a href="#"
+           class="main-banner-link is-order-and-pay"
+           role="button"
+           aria-label="モバイルオーダーで注文する"
+           data-modal-title="モバイルオーダー"
+           data-modal-message="この機能は現在ご利用いただけません。"
+           onclick="event.preventDefault(); openInfoModal(this)">
+>	
+
+を置く。
+<button class="btn btn-mobile">モバイルオーダーする</button>	
+buttonタグの間？	
+	
 	
 ♥️ 無代へ渡す用 
 
