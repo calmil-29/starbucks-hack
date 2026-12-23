@@ -9,70 +9,7 @@
 </head>
 <body>
 
-教えるの忘れてた、全体共通CSS。margin: 0　にしてある。これほぼ活かせず１回ずつ書いてる箇所多そう。ま、まずは、いっか。	
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-html {
-    background-color: #cccccc;     /* bodyの外側の色 */
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-
-    /* ヘッダーと同じ幅に合わせる */
-    max-width: 393px; 
-
-    margin: 0 auto;
-    background-color: var(--stb-white);
-    overflow-x: hidden;
-
-    /* 今後、絶対配置を使うための基本 */
-    position: relative;  
-
-    min-height: 100vh;
-    padding: 0;
-    line-height: 1.5;
-
-    font-family: "Outfit", "Noto Sans JP", sans-serif;
-    font-weight: 400;
-
-    color: var(--stb-black);
-}
-
-html, body {
-    width: 100%;
-    overflow-x: hidden;     /* 横揺れ防止 */
-    position: relative;
-}
-
-button {
-    background: none;
-    border: none;
-    padding: 0;
-    box-sizing: border-box;
-    appearance: none;     /* スマホ（iPhone等）独自のボタン装飾や余白を完全にリセットする */
-    cursor: pointer;
-}
-
-で、次。
-.btn-mobile	に対して、
-<a href="#"
-           class="main-banner-link is-order-and-pay"
-           role="button"
-           aria-label="モバイルオーダーで注文する"
-           data-modal-title="モバイルオーダー"
-           data-modal-message="この機能は現在ご利用いただけません。"
-           onclick="event.preventDefault(); openInfoModal(this)">
->	
-
-を置く。
-<button class="btn btn-mobile">モバイルオーダーする</button>	
-buttonタグの間？	
 	
 	
 ♥️ 無代へ渡す用 
