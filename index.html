@@ -9,59 +9,116 @@
 </head>
 <body>
 
-<!-- 商品画像 -->
-<img src="../images/coffee.png" alt="コーヒー" class="product-img">
+とりま、
+	
+/* ========================================
+   商品情報エリア（.product-info） 
+======================================== */
 
-<!-- 商品情報エリア -->
-<div class="product-info">
+/* 商品画像 */
+.product-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-    <!-- 商品名・種類 -->
-    <div class="product-item">
-        <p class="product-name">ブリュード コーヒー</p>
-        <p class="product-type">ホット / アイス</p>
-    </div>
+.product-info {
+    display: flex;
+    flex-direction: column;
 
-    <!-- 金額 -->
-    <div class="product-price-group">
-        <div class="product-main-price">
-            <span>Tall</span>
-            <span>￥420〜</span>
-        </div>
+    width: 100%;
+    box-sizing: border-box;
 
-        <div class="product-sub-prices">
-            <span>Short￥380〜</span>
-            <span>Grande￥465〜</span>
-            <span>Venti®￥510〜</span>
-        </div>
-    </div>
+    padding: 24px 20px 32px;
 
-    <!-- 注文エリア -->
-    <div class="product-order-group">
+    gap: 24px;
 
-        <!-- 支払いボタン -->
-        <div class="product-order-options">
-            <button
-                class="btn btn-register"
-                data-qr-src="images/QRコード.png"
-                onclick="openProductQrModal(event)"
-            >
-                レジで支払う
-            </button>
+    background-color: var(--stb-deepgreen);
+}
 
-            <button class="btn btn-mobile">
-                モバイルオーダーする
-            </button>
-        </div>
+/* 商品名・種類の配置 */
+.product-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #fff;
+}
 
-        <!-- 注意書き -->
-        <div class="product-notes">
-            <p>・価格は税込価格です。</p>
-            <p>・一部店舗では価格が異なります。</p>
-        </div>
+/* 商品名 */
+.product-name {
+	margin-left: -3px;　/*ここだけ少し左にずらしたかったんだけど、-指定はあり？*/
+    font-size: 15px;
+    font-weight: 600;
+}
 
-    </div>
+/* 種類 */
+.product-type {
+    font-size: 13px;
+}
 
-</div>
+/* 金額の配置 */
+.product-price-group {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 8px;
+}
+
+/* メイン金額 */
+.product-main-price {
+    display: flex;
+    align-items: baseline;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    gap: 8px;
+}
+
+/* サブ金額 */
+.product-sub-prices {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    font-size: 14px;
+    color: #fff;
+    
+}
+
+/* 支払いボタンの配置 */
+.product-order-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* 支払いボタン */
+.btn {
+    color: #fff;
+    background-color: #00A862;
+    border-radius: 999px;
+    
+    width: 55%;　/* 同じ大きさのピルにしたい場合ここで調節？ */
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 20px;
+    border: none;
+
+    font-weight: 600;
+}    
+
+/* 注釈 */
+.product-notes {
+    /* ボタンとの距離 */
+    margin-top: 30px;  /* .product-order-groupでgap指定のがいい？ */
+    
+    font-size: 11px;
+    font-weight: 400;
+    color: #aebfb7;
+}
+
+
 	
 ♥️ 無代へ渡す用 
 
