@@ -9,6 +9,87 @@
 </head>
 <body>
 
+
+そうそう、ここのORコードsrc入れてないのに表示がされているんだよね。ホーム画面の方には入っているから、JSで２つを連動させいてるからその影響のおかげなのかな、でも入れた方がいいよね？
+あと、.qr-modal-header ここが画面全体に広がっている。ボタンの配置役だと思っていたけど、違ったかな？ヘッダーと#qrModalImgの間を広げくて.qr-modal-headerに margin-bottom: 30px; を入れたけど効かなかったから気づいたんだけど
+
+ <div id="qrModal" class="qr-modal-overlay" onclick="closeQrModal(event)">
+
+    <div class="qr-modal-content">
+
+      <div class="qr-modal-header">
+        <button class="qr-close-btn" onclick="closeQrModal(event)">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="qr-modal-zone">
+
+        <img id="qrModalImg" src="" alt="支払いコード"> 
+
+        <div class="qr-code-toggle-wrapper">
+          <p class="qr-code-toggle">コード番号を表示</p>
+          <span class="qr-arrow-number"></span>
+        </div>
+        
+        <p class="qr-code-number">1234 5678 9101 1121<br>3141 5161 7181 920</p>
+      </div>  
+		・・・
+		
+.qr-modal-header {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+
+    /* ボタンを置く領域 */
+    width: 30px;
+    height: 30px;
+    
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}	
+
+
+/* ボタン本体 */
+.qr-close-btn {
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* バツ印の配置・クイック領域 */
+.qr-close-btn span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 1.5px;
+
+    top: 50%;
+    left: 50%;
+
+    background-color: #000000;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* １本目 */
+.qr-close-btn span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ２本目 */
+.qr-close-btn span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+		
+
  
 	
 	
