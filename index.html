@@ -9,18 +9,76 @@
 </head>
 <body>
 
-product_detail.js:123 カード情報を復元しました {starbucksCardBalance: 0, subCardBalance: 3500, currentSelectedCardType: 'main', isAutochargeEnabled: false, autoTargetCardType: 'main', …}
-product_detail.js:139 {starbucksCardBalance: 0, subCardBalance: 3500, currentSelectedCardType: 'main', isAutochargeEnabled: false, autoTargetCardType: 'main', …}
-[...document.querySelector('.qr-modal-content').children].map(el => ({
-  className: el.className,
-  height: el.getBoundingClientRect().height,
-  scrollHeight: el.scrollHeight,
-  position: getComputedStyle(el).position
-}));
+/* 第１モーダル全体の背景 */  
+.qr-modal-overlay {
+    position: fixed;
+    inset: 0;
 
-(4) [{…}, {…}, {…}, {…}]0: {className: 'qr-modal-close-wrapper', height: 30, scrollHeight: 36, position: 'absolute'}1: {className: 'qr-modal-zone', height: 191, scrollHeight: 191, position: 'static'}2: {className: 'qr-modal-card-zone', height: 346.21875, scrollHeight: 346, position: 'relative'}3: {className: 'qr-modal-footer-tabs', height: 60, scrollHeight: 60, position: 'relative'}length: 4[[Prototype]]: Array(0)
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
+    display: flex;
+    justify-content: center;
+    /* 下から出すために下揃え */
+    align-items: flex-end; 
 
+    background-color: rgba(0, 0, 0, 0.7);
+    
+    opacity: 0;
+     /* 閉じてる時は完全に存在を消す */ 
+    visibility: hidden;  
+    /* 閉じてる時はタップを貫通させる */
+    pointer-events: none; 
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    
+    z-index: 10;  
+    
+    overscroll-behavior-y: none;
+}
+
+/* 表示状態 */
+.qr-modal-overlay.is-active {
+    opacity: 1;
+    visibility:  visible;
+    pointer-events: auto;
+}
+
+/* 白いモーダルシート */
+.qr-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - 80px);
+    height: calc(100dvh - 80px);
+
+    padding: 30px 20px 60px;   
+    box-sizing: border-box;
+    background-color: #fff; 
+    border-radius: 20px 20px 0 0;
+   
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+   
+    /* 初期状態 : 画面の下(100%)にはみ出させて隠す */
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1);
+}
+
+.qr-modal-zone,
+.qr-modal-card-zone,
+.qr-modal-footer-tabs {
+    flex-shrink: 0;
+}
+
+/* 表示 */ 
+.qr-modal-overlay.is-active .qr-modal-content {
+    transform: translateY(0); 
+}
 
 	
 ♥️ 無代へ渡す用 
