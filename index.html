@@ -9,86 +9,62 @@
 </head>
 <body>
 
+ <div id="qrModal" class="qr-modal-overlay" onclick="closeQrModal(event)">
 
-ヘッダーって名前にしてたから混乱してた。
+    <div class="qr-modal-content">
 
-次、特に.qr-arrow-numbeの配置を微調整したい、あと、開閉時のアニメーションつけてるけど、やっぱ動きが邪魔かもしれない。
+       <!-- ヘッダー -->
+      <div class="qr-modal-close-wrapper">
+        <button class="qr-close-btn" onclick="closeQrModal(event)">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
 
-<div class="qr-code-toggle-wrapper">
-  <p class="qr-code-toggle">コード番号を表示</p>
-  <span class="qr-arrow-number"></span>
-</div>
+      <div class="qr-modal-zone">
 
-/* ========================================
-   コード番号 全体・開閉アニメーション
-======================================== */
+        <img id="qrModalImg" src="" alt="支払いコード"> 
 
-/* 配置 */
-.qr-code-toggle-wrapper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    margin: 20px 0;
-}
+        <div class="qr-code-toggle-wrapper">
+          <p class="qr-code-toggle">コード番号を表示</p>
+          <span class="qr-arrow-number"></span>
+        </div>
+        
+        <p class="qr-code-number">1234 5678 9101 1121<br>3141 5161 7181 920</p>
+      </div>  
+      
+      <!-- カード選択 --> 
+      <div class="qr-modal-card-zone">
+        <div class="qr-card-wrapper">
 
-/* 開いているとき：上向き矢印 */
-.qr-code-toggle-wrapper.is-active .qr-arrow-number {
-    /* 上向き矢印：左に45度回転させて、左上が上向きに変わる */
-    transform: rotate(-45deg);
-}
+          <!-- オートチャージ保存時：テキスト表示（ヒーロー共通クラス） --> 
+          <span class="summary-card-text">オートチャージ設定中</span> 
+          
+          <!-- カード名 -->
+          <span class="qr-card-name">Starbucks Card</span>
 
-/* 文字 */
-.qr-code-toggle {
-    font-size: 14px;
-    color: #4DA66C;
-    margin: 0;
-    user-select: none;
-}
+          <!-- カード残高表示-->
+          <div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
 
-/* 閉じているとき：下向き矢印 */
-.qr-arrow-number { 
-    width: 10px;
-    height: 10px;
+            <!-- 金額 + 下ライン -->
+            <!-- オートチャージ保存時：金額の下ラインカラー変更 --> 
+            <div class="qr-card-balance-line">
+              <span class="qr-card-balance">¥0</span>
+            </div>
 
-    border-top: 1.5px solid #4DA66C;
-    border-right: 1.5px solid #4DA66C;
+            <!-- アロー -->
+            <span class="qr-arrow-balance"></span>
+            
+          </div>
 
-    /* 下向き矢印：右に135度回転させて、右上角が下向きに変わる */
-    transform: rotate(135deg);
+          <!-- アクセス固定日時 -->
+          <time id="qrCardTimestamp"></time>
+        </div>
 
-    margin-left: 6px;
-    transform-origin: canter center;
-  
-    /* アニメーション */
-    transition: transform 0.3s ease;
+        <!-- 入金設定入り口ボタン -->
+        <button class="qr-deposit-btn" onclick="openDepositModal(event)">入金</button>
 
-    /* タップ対策 */
-    pointer-events: none; 
-}
 
-/* 数字　閉じているとき */
-.qr-code-number {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height 0.3s ease, opacity o.3s ease;
-
-    /* 数字を綺麗に揃えるフォント */
-    font-family: monospace; 
-    font-size: 16px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* 数字　開いているとき */
-.qr-code-number.is-active {
-    max-height: 100px;
-    opacity: 1; /* くっきり表示 */
-    margin-top: 10px;
-}
-
-	
 
 
  
