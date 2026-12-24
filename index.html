@@ -9,11 +9,21 @@
 </head>
 <body>
 
-document.querySelector('.qr-modal-content').clientHeight
+[
+  '.qr-modal-zone',
+  '.qr-modal-card-zone',
+  '.qr-modal-footer-tabs'
+].map(selector => {
+  const el = document.querySelector(selector);
+  return {
+    selector,
+    height: el?.getBoundingClientRect().height,
+    scrollHeight: el?.scrollHeight,
+    flexShrink: el && getComputedStyle(el).flexShrink
+  };
+});
 
-document.querySelector('.qr-modal-content').scrollHeight
-	
-	
+
 	
 ♥️ 無代へ渡す用 
 
