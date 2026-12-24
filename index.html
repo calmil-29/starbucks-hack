@@ -9,6 +9,9 @@
 </head>
 <body>
 
+次。.qr-card-wrapper を縦並びにしたいけど。
+.qr-balance-wrapper の	
+	
  <div id="qrModal" class="qr-modal-overlay" onclick="closeQrModal(event)">
 
     <div class="qr-modal-content">
@@ -46,12 +49,14 @@
           <!-- カード残高表示-->
           <div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
 
+			<!-- ？　金額としたラインの間を広げるためにはラインはspanで作って、それぞれ別にdivで囲った方がいい？--> 
             <!-- 金額 + 下ライン -->
             <!-- オートチャージ保存時：金額の下ラインカラー変更 --> 
             <div class="qr-card-balance-line">
               <span class="qr-card-balance">¥0</span>
             </div>
 
+			<!-- ？金額とアローの横並びの幅を狭めるにはどこで指定すればいい？ -->  
             <!-- アロー -->
             <span class="qr-arrow-balance"></span>
             
@@ -61,10 +66,307 @@
           <time id="qrCardTimestamp"></time>
         </div>
 
+		<!-- ？ボタンの上(#qrCardTimestamp)下(.qr-modal-card-graphic)の位置を広げるにはどこで指定？ -->  
         <!-- 入金設定入り口ボタン -->
         <button class="qr-deposit-btn" onclick="openDepositModal(event)">入金</button>
 
+		<!-- カード選択 --> 
+        <div class="qr-modal-card-zone">  
+		<!-- ドロップダウンで表示なので、今は飛ばす。 -->	
+        ...
+		</div>	
+		  
+		<!-- カードデザイン画像 -->
+        <div class="qr-modal-card-graphic">
+          <img id="qrModalCardImg" src="images/starbucks-card-design.png" alt="スタバカードデザイン">
+        </div>  
 
+/* ========================================
+   ヘッダー
+======================================== */
+
+/* ボタンの配置・クリック領域 */
+.qr-modal-close-wrapper {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+
+    /* ボタンを置く領域 */
+    width: 30px;
+    height: 30px;
+    
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ボタン本体 */
+.qr-close-btn {
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* バツ印の配置・クイック領域 */
+.qr-close-btn span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 1.5px;
+
+    top: 50%;
+    left: 50%;
+
+    background-color: #000000;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* １本目 */
+.qr-close-btn span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ２本目 */
+.qr-close-btn span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* ========================================
+   QRコード表示エリア 
+======================================== */
+
+.qr-modal-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* QRコード画像 */
+#qrModalImg {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* ========================================
+   コード番号 全体・開閉アニメーション
+======================================== */
+
+/* 配置 */
+.qr-code-toggle-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 20px;
+    padding-right: 20px;
+}
+
+/* 文字 */
+.qr-code-toggle {
+    font-size: 14px;
+    color: #4DA66C;
+    margin: 0;
+    user-select: none;
+}
+
+/* 矢印 閉じているとき：下向き矢印 */
+.qr-arrow-number { 
+    position: absolute;
+    right: 0;
+    top: 25%;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 1.5px solid #4DA66C;
+    border-right: 1.5px solid #4DA66C;
+
+    /* 下向き矢印：右に135度回転させて、右上角が下向きに変わる */
+    transform: rotate(135deg);
+
+    margin-left: 8px;
+    transform-origin: center center;
+  
+    /* タップ対策 */
+    pointer-events: none; 
+}
+
+/* 矢印 開いているとき：上向き矢印 */
+.qr-code-toggle-wrapper.is-active .qr-arrow-number {
+    /* 上向き矢印：左に45度回転させて、左上が上向きに変わる */
+    transform: translateY(25%) rotate(-45deg);
+}
+
+
+/* 数字　閉じているとき */
+.qr-code-number {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity o.3s ease;
+
+    /* 数字を綺麗に揃えるフォント */
+    font-family: monospace; 
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+
+    color: var(--stb-green);
+}
+
+/* 数字　開いているとき */
+.qr-code-number.is-active {
+    max-height: 100px;
+    /* くっきり表示 */
+    opacity: 1; 
+    margin: 10px 0 30px 0;
+}
+
+/* ========================================
+   カード選択
+======================================== */
+
+ /* カード残高表示・カード種類・入金設定入り口ボタン */
+.qr-balance-wrapper,   
+.qr-selector-item,     
+.qr-deposit-btn {     
+
+    /* iPhoneのタップ時に出るハイライトを消す */
+    -webkit-tap-highlight-color: transparent; 
+
+    /* テキスト選択を防ぐ */
+    -webkit-user-select: none; 
+    user-select: none;  
+}
+
+/* カード選択 */
+.qr-modal-card-zone {
+    position: relative;
+
+    margin-top: 30px;
+}
+
+.qr-card-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* カード名 */
+.qr-card-name {
+    font-size: 12px;
+    color: var(--stb-text-gray);
+}
+
+/* カード残高表示の配置 */
+.qr-balance-wrapper {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+
+    /* 矢印の位置の基準 */
+    position: relative; 
+
+    padding-right: 18px;
+}
+
+/* 金額下ライン */
+.qr-card-balance-line {
+    display: inline-block;
+    border-bottom: 0.5px solid #989797 ; 
+    width: 150px;
+}   
+
+/* ラインカラー：オートチャージ保存時 */
+.qr-card-balance-line.is-active {
+    display: inline-block;
+    border-bottom: 0.5px solid #00AF66 ;
+    width: 150px;
+}
+
+/* 残高 */
+.qr-card-balance {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* 閉じているとき：上向き矢印 */
+.qr-arrow-balance { 
+    position: absolute;
+    right: 0;
+    top: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    border-top: 1.5px solid #707070;
+    border-right: 1.5px solid #707070;
+
+    /* 下向き矢印：右に135度回転させて、右上角が下向きに変わる */
+    transform: translateY(-50%) rotate(135deg);
+
+    transform-origin: canter center;
+
+    display: inline-block;
+    vertical-align: middle;
+
+    pointer-events: none;
+    transition: transform 0.3s ease; 
+}
+
+/* 開いているとき：下向き矢印 */
+.qr-balance-wrapper.is-active .qr-arrow-balance {
+    /* 「^」：左に45度回転させて、左上が上向きに変わる */
+    transform: translate(-50%) rotate(-45deg);
+}
+
+/* アクセス固定日時  */
+#qrCardTimestamp {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--stb-text-gray);
+}
+
+/* 入金設定の入り口ボタン */
+.qr-deposit-btn {
+    color: #00A862;
+    background-color: #fff;
+    border-radius: 999px;
+    
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid #00A862;
+    padding: 5px 20px;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* カード画像配置 */
+.qr-modal-card-graphic {
+    display: flex;
+    justify-content: center;
+}
+
+/* カード画像 */
+#qrModalCardImg {
+    width: 95%;
+    height: 95%;
+}		  
 
 
  
