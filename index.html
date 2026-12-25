@@ -9,8 +9,55 @@
 </head>
 <body>
 
-.deposit-modal-overlay
-.deposit-modal-content
+/* 第２モーダル全体の背景 */  
+.deposit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 薄い背景 */
+
+    /* 初期状態は非表示 */
+    opacity: 0;
+    visibility: hidden;
+
+    /* 【非表示時】手間の透明な壁をすり抜けさせる */
+    pointer-events: none; 
+    
+    /* 第１モーダル（10）より手前に */
+    z-index: 11;
+}
+
+/* 閉経全体のフェードイン */
+.deposit-modal-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    background-color: rgba(0, 0, 0, 0.4); /* 背景がじんわり黒い半透明に */
+    pointer-events: auto; /* 【表示時】クリック判定を有効に戻す */
+}
+/* 中身のスライドイン */
+.deposit-modal-overlay.is-active .deposit-modal-content {
+    transform: translateY(0); /* 画面内に出現 */
+}
+
+/* 白いモーダルシート */
+.deposit-modal-content {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 80px); /* 画面の下から80%の高さまで覆うサイズ */
+    background-color: white;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-sizing: border-box;
+
+    /* 初期状態 : 画面の下(100%)にはみ出させて隠す */
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); /* スムーズなせり上がり */
+}
+
+
+	
 .deposit-screen-input
 .deposit-modal-body
 .autocharge-banner-container
