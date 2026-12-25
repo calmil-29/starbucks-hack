@@ -9,64 +9,16 @@
 </head>
 <body>
 
-.qr-card-wrapper gap 指定したら、.qr-card-name、.qr-balance-wrapper　の幅も狭まっちゃうんだよね。ここは今の幅を維持したい。
-	
-.qr-card-wrapper {
-    display: flex;
-    flex-direction: column;   
-}	
-
-.qr-card-balance-line {
-    display: inline-block;
-    border-bottom: 0.5px solid #989797 ; 
-    width: 150px;
-
-    padding-bottom: 5px;
-}   
-
-/* ラインカラー オートチャージ保存時 */
-.qr-card-balance-line.is-active {
-    display: inline-block;
-    border-bottom: 0.5px solid #00AF66 ;
-    width: 150px;
-}
-
-/* 残高 */
-.qr-card-balance {
-    font-size: 14px;
-    font-weight: 600;
-    color: #000000;
-}
-
-.qr-arrow-balance { 
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    width: 8px;
-    height: 8px;
-
-    border-top: 1.5px solid var(--stb-text-gray);
-    border-right: 1.5px solid var(--stb-text-gray);
-
-    /* 下向き矢印 */
-    transform: rotate(135deg);
-
-    pointer-events: none;
-}
-
-/* 下向き矢印 開いているとき */
-.qr-balance-wrapper.is-active .qr-arrow-balance {
-    transform: rotate(-45deg);
-}
-
-/* カード名・残高・更新日時 */
-.qr-card-wrapper {
-    display: flex;
-    flex-direction: column;   
-}	
-
-	
+あるよ。オートチャージ設定がオンにしたとき、対象のカードの下線の色を変えるためのが	
+ const qrLine = document.querySelector(
+        '#qrModal .qr-card-balance-line'
+    );
+ if (qrLine) {
+        qrLine.classList.toggle(
+            'is-active',
+            isQrTarget
+        );
+    }	
 	
     
 ♥️
