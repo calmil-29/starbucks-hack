@@ -9,57 +9,41 @@
 </head>
 <body>
 
-こう？ .qr-card-selector-window　は .qr-modal-card-zone の中に入れないといけないと思ってた。ドロップダウン（呼び方別窓？）で表示だから問題ないんだね。
-     <!-- カード情報 --> 
-      <div class="qr-modal-card-zone">
-      
-        <!-- 横並びにする親要素 -->
-        <div class="qr-modal-card-main">
+<div class="qr-modal-card-zone">
 
-          <!-- 左側　カード画像情報 -->
-          <div class="qr-modal-card-info">
+  <!-- カード情報とカード画像の横並び -->
+  <div class="qr-modal-card-main">
 
-			<!-- ここタイトルつけるなら何が適切？てか、私コメント多すぎ？でもないと後から見た時迷いそうなんだよね笑でもみんなどうしてるの？？？ -->  
-            <div class="qr-card-wrapper">
+    <!-- 左側：カード情報・入金操作 -->
+    <div class="qr-modal-card-info">
 
-              <!-- オートチャージ保存時 テキスト表示（ヒーロー共通クラス） --> 
-              <span class="summary-card-text">オートチャージ設定中</span> 
-          
-              <!-- カード名 -->
-              <span class="qr-card-name">Starbucks Card</span>
+      <!-- カード名・残高・更新日時 -->
+      <div class="qr-card-wrapper">
+        <!-- 既存のカード情報 -->
+      </div>
 
-              <!-- カード残高表示-->
-              <div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
+      <!-- 入金設定入口 -->
+      <button class="qr-deposit-btn" onclick="openDepositModal(event)">
+        入金
+      </button>
 
-                <!-- 金額 + 下ライン -->
-                <!-- オートチャージ保存時 金額の下ラインカラー変更 --> 
-                <div class="qr-card-balance-line">
-                  <span class="qr-card-balance">¥0</span>
-                </div>
+    </div><!-- .qr-modal-card-info -->
 
-                <!-- アロー -->
-                <span class="qr-arrow-balance"></span>
-              </div><!-- .qr-balance-wrapper -->
+    <!-- 右側：カード画像 -->
+    <div class="qr-modal-card-graphic">
+      <img id="qrModalCardImg"
+           src="images/starbucks-card-design.png"
+           alt="スタバカードデザイン">
+    </div>
 
-              <!-- アクセス固定日時 -->
-              <time id="qrCardTimestamp"></time>
-          
-            </div><!-- .qr-card-wrapper -->
+  </div><!-- .qr-modal-card-main -->
 
-            <!-- 入金設定 入り口ボタン -->
-            <button class="qr-deposit-btn" onclick="openDepositModal(event)">入金</button>
+  <!-- カード選択ドロップダウン -->
+  <div class="qr-card-selector-window">
+    <!-- 既存のメイン・サブカード選択肢 -->
+  </div>
 
-          </div><!-- .qr-modal-card-info -->
-
-          <!-- 右側　カード画像 -->
-          <div class="qr-modal-card-graphic">
-            <img id="qrModalCardImg" src="images/starbucks-card-design.png" alt="スタバカードデザイン">
-          </div>
-
-        </div><!-- .qr-modal-card-main -->
-
-      </div><!-- .qr-modal-card-zone -->
-
+</div><!-- .qr-modal-card-zone -->
 	
     
     
