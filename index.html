@@ -9,35 +9,26 @@
 </head>
 <body>
 
-フッターをモーダル画面の底に配置するには、.qr-modal-card-zoneで配置を決める？	
-	
-/* カード情報全体 */
-.qr-modal-card-zone {
-    position: relative;
+/* チケット数 */
+.qr-ticket-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+	/* この上線部分だけ欠けちゃってるんだけど、なんで？ */
+    border: 0.5px solid var(--stb-black);
+    border-radius: 2px;
+    width: 20px;
+    height: 20px;
 
-    margin-top: 30px;
-    gap: 20px;
-}	
-.qr-modal-footer-tabs {
-    position: relative;
-    bottom: auto;
-    left: auto;
-
-    width: 100%;
-    height: 60px;
+    font-size: 11px;
+    margin-right: 8px;
     flex-shrink: 0;
 
-    display: flex;
-    align-items: center;
-
-    border-top: 1px solid #eaeaea;
-    background-color: #fff;
-    z-index: 20;
+    background-color: transparent;
+    color: var(--stb-black);
 }
+
 	
     
 ♥️
