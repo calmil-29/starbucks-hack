@@ -9,40 +9,40 @@
 </head>
 <body>
 
-.qr-modal-card-main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.qr-card-wrapper と　.qr-deposit-btn の間を広げるためなら、どちら追加が推奨？
+	
+.qr-modal-card-info　gap: 20px
+	
+..qr-card-wrapper margin-bottom: 20px　
+	
+あと、
+           <!-- カード名・残高・更新日時 -->
+            <div class="qr-card-wrapper">
 
-    width: 100%;
-    gap: 12px;
-}
+              <!-- オートチャージ保存時 テキスト表示（ヒーロー共通クラス） --> 
+              <span class="summary-card-text">オートチャージ設定中</span> 
+          
+              <!-- カード名 -->
+              <span class="qr-card-name">Starbucks Card</span>
 
-.qr-modal-card-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+              <!-- カード残高表示-->
+              <div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
 
-    flex: 1;
-    min-width: 0;
-}
+                <!-- 金額 + 下ライン -->
+                <!-- オートチャージ保存時 金額の下ラインカラー変更 --> 
+                <div class="qr-card-balance-line">
+                  <span class="qr-card-balance">¥0</span>
+                </div>
 
-/* カード画像配置 */
-.qr-modal-card-graphic {
-    display: flex;
-    justify-content: center;
+                <!-- アロー -->
+                <span class="qr-arrow-balance"></span>
+              </div><!-- .qr-balance-wrapper -->
 
-    flex: 0 0 112px;
-    width: 112px;
-}
-
-/* カード画像 */
-#qrModalCardImg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
+			  <!--  アローとアクセスの間を広げるなら？ -->	
+              <!-- アクセス固定日時 -->
+              <time id="qrCardTimestamp"></time>
+          
+            </div><!-- .qr-card-wrapper -->	
 	
 	
     
