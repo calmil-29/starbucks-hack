@@ -10,6 +10,34 @@
 <body>
 
 
+
+/* 数字　閉じているとき */
+.qr-code-number {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity o.3s ease;
+
+    /* 数字を綺麗に揃えるフォント */
+    font-family: monospace; 
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+
+    color: var(--stb-green);
+}
+
+/* 数字　開いているとき */
+.qr-code-number.is-active {
+    max-height: 100px;
+    /* くっきり表示 */
+    opacity: 1; 
+    margin: 10px 0 20px 0;
+}
+
+
+	
     
 ♥️
 ※ クラス名もあとでわかりやすくするために変更	
