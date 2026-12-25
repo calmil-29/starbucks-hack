@@ -9,20 +9,35 @@
 </head>
 <body>
 
-あるよ。オートチャージ設定がオンにしたとき、対象のカードの下線の色を変えるためのが	
-
-function renderAutochargeUI() {　
-...
+フッターをモーダル画面の底に配置するには、.qr-modal-card-zoneで配置を決める？	
 	
- const qrLine = document.querySelector(
-        '#qrModal .qr-card-balance-line'
-    );
- if (qrLine) {
-        qrLine.classList.toggle(
-            'is-active',
-            isQrTarget
-        );
-    }	
+/* カード情報全体 */
+.qr-modal-card-zone {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-top: 30px;
+    gap: 20px;
+}	
+.qr-modal-footer-tabs {
+    position: relative;
+    bottom: auto;
+    left: auto;
+
+    width: 100%;
+    height: 60px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    border-top: 1px solid #eaeaea;
+    background-color: #fff;
+    z-index: 20;
+}
 	
     
 ♥️
