@@ -9,43 +9,86 @@
 </head>
 <body>
 
-<div class="qr-modal-card-zone">
+.qr-modal-zone,
+.qr-modal-card-zone,
+.qr-modal-footer-tabs {
+    flex-shrink: 0;
+}
 
-  <!-- カード情報とカード画像の横並び -->
-  <div class="qr-modal-card-main">
+.qr-modal-card-zone {
+    position: relative;
 
-    <!-- 左側：カード情報・入金操作 -->
-    <div class="qr-modal-card-info">
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 
-      <!-- カード名・残高・更新日時 -->
-      <div class="qr-card-wrapper">
-        <!-- 既存のカード情報 -->
-      </div>
+    margin-top: 30px;
+    gap: 20px;
+}
 
-      <!-- 入金設定入口 -->
-      <button class="qr-deposit-btn" onclick="openDepositModal(event)">
-        入金
-      </button>
+.qr-card-wrapper {
+    display: flex;
+    flex-direction: column;
+}
 
-    </div><!-- .qr-modal-card-info -->
+.qr-balance-wrapper,   
+.qr-selector-item,     
+.qr-deposit-btn {     
 
-    <!-- 右側：カード画像 -->
-    <div class="qr-modal-card-graphic">
-      <img id="qrModalCardImg"
-           src="images/starbucks-card-design.png"
-           alt="スタバカードデザイン">
-    </div>
+    /* iPhoneのタップ時に出るハイライトを消す */
+    -webkit-tap-highlight-color: transparent; 
 
-  </div><!-- .qr-modal-card-main -->
+    /* テキスト選択を防ぐ */
+    -webkit-user-select: none; 
+    user-select: none;  
+}
 
-  <!-- カード選択ドロップダウン -->
-  <div class="qr-card-selector-window">
-    <!-- 既存のメイン・サブカード選択肢 -->
-  </div>
+.qr-balance-wrapper {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
 
-</div><!-- .qr-modal-card-zone -->
+    /* 矢印の位置の基準 */
+    position: relative; 
+
+    padding-right: 18px;
+}
+
+.qr-arrow-balance { 
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 1.5px solid #707070;
+    border-right: 1.5px solid #707070;
+
+    /* 下向き矢印 */
+    transform: rotate(135deg);
+    transform-origin: canter center;
+
+    pointer-events: none;
+}	
+
+.qr-balance-wrapper.is-active .qr-arrow-balance {
+    transform: rotate(-45deg);
+}
+
+.qr-modal-card-graphic {
+    display: flex;
+    justify-content: center;
+}
+
+#qrModalCardImg {
+    width: 95%;
+    height: 95%;
+}
 	
-    
+
+	
+	
     
 ♥️
 ※ クラス名もあとでわかりやすくするために変更	
