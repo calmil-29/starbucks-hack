@@ -11,31 +11,62 @@
 
 
 
-/* 数字　閉じているとき */
-.qr-code-number {
-    max-height: 0;
-    overflow: hidden;
+/* カード選択のドロップダウン：閉じているとき */
+.qr-card-selector-window {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    right: 10px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 1);
+    z-index: 10;
+
+    /* アニメーションの初期状態 */
     opacity: 0;
-    transition: max-height 0.3s ease, opacity o.3s ease;
-
-    /* 数字を綺麗に揃えるフォント */
-    font-family: monospace; 
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin: 0;
-
-    color: var(--stb-green);
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
 
-/* 数字　開いているとき */
-.qr-code-number.is-active {
-    max-height: 100px;
-    /* くっきり表示 */
-    opacity: 1; 
-    margin: 10px 0 20px 0;
+/* 第１カード選択のドロップダウン：開いているとき */
+.qr-card-selector-window.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
+/* メイン・サブカード選択のドロップダウン */
+.qr-selector-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.qr-selector-card-img {
+    width: 60px;
+    height: auto;
+    border-radius: 4px;
+    object-fit: contain; /* 画像が歪むのを防ぐ */
+}
+
+.qr-selector-card-balance {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.qr-selector-item:last-child {
+    border-bottom: none;
+}
+
+.qr-selector-item:hover {
+    background-color: #eee;
+}
+	
 
 	
     
