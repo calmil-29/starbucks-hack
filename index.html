@@ -9,107 +9,40 @@
 </head>
 <body>
 
-今全部縦並びだけど、	
-.banner-title,.banner-sub-title：縦並び、左側
-.autocharge-input-btn ：右側、.banner-title,.banner-sub-title の間中央位置
-にしたい場合は？それぞれdivで囲うべき？	
-	
-         <div class="autocharge-banner-container"> 
-
-            <!--  オフ状態-->
-            <div class="banner-view-off">  
-
-              <p class="banner-title">オートチャージ</p>
-              <p class="banner-sub-title">カードの条件を設定</p>
-
-              <!-- オートチャージ入り口ボタン -->
-              <button class="autocharge-input-btn" onclick="openAutochargeModal(event)">
-                設定する
-              </button>
-
-            </div> 
-
-            <!-- オン状態　スイッチボタン　--> 
-            <div class="banner-view-on">
-
-              <div class="banner-text">
-
-                <p class="banner-title">オートチャージ</p> 
-                <p class="autocharge-summary">オートチャージ：¥2,000 入金条件：残高が¥1,000未満</p>
-
-                <!-- オートチャージ保存されたカード画像・名前 --> 
-                <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
-                <span class="summary-card-name">Starbucks Card</span>
-
-              </div>
-
-              <!-- オン状態スイッチ（オフ状態に戻す） -->
-              <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
-                <span class="autocharge-switch-circle"></span>
-              </button> 
-            </div>  
-          </div>   
-
-	.autocharge-banner-container {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 18px 20px;
-    margin-bottom: 28px;
-
-    background-color: #f3f5f3;
-    border-radius: 14px;
-}
-
-/* オートチャージ未設定 */ 	
-.autocharge-banner-container .banner-view-off {
-    display: flex;
-	flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-}    
-.autocharge-banner-container .banner-view-on {
-    display: none;
-}
-
-/* オートチャージ設定中 */
-.autocharge-banner-container .banner-view-off.is-active {
-	display: none;
-}    
-.autocharge-banner-container .banner-view-on.is-active {
-	display: flex;
-}
-
-.banner-title {
-    font-size: 15px;
-}
-
-.banner-sub-title {
-    font-size: 12px;
-    color: var(--stb-text-gray);
-}
-
-/* オートチャージ設定入り口ボタン */
-.autocharge-input-btn {
-    color: var(--stb-lightgreen);
-    background-color: #fff;
-    border-radius: 999px;
+できた。オフ・オン状態整えるためにもまず、.deposit-modal-close-wrapperを整理したい。
+.header-title 追加したけど、ボタンと.header-title-text どうやって横並びにするの？	
+<div id="depositModal" class="deposit-modal-overlay" onclick="closeDepositModal(event)">
     
-    width: auto;
-    max-width: 100%;
-    box-sizing: border-box;
+    <!-- モーダルシート -->
+    <div class="deposit-modal-content">  
 
-    border: 1px solid var(--stb-lightgreen);
-    padding: 5px 18px;
+      <!-- 入金設定画面 -->
+      <div class="deposit-screen-input">
+        
+        <!-- ヘッダー バツボタン-->
+        <div class="deposit-modal-close-wrapper">
+          <button class="deposit-close-btn" onclick="closeDepositModalForce()"> 
+            <span></span>
+            <span></span>
+          </button>
+        </div> 
+        
+        <div class="header-title">
+          <p class="header-title-text">入金</p>
+        </div>
 
-    font-size: 15px;
-    font-weight: 500;    
-}
+        <!--入金設定ボディ -->
+        <div class="deposit-modal-body">
 
-.autocharge-input-btn.is-active {
-    display: none;
-}
+          <!-- =======================================
+              オートチャージリアルタイム更新バナー
+          ======================================== -->
+          <div class="autocharge-banner-container"> 
+		...	  
 
-	
+			  
+
+			  
 
 
 
