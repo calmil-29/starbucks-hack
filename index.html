@@ -9,40 +9,82 @@
 </head>
 <body>
 
-できた。オフ・オン状態整えるためにもまず、.deposit-modal-close-wrapperを整理したい。
-.header-title 追加したけど、ボタンと.header-title-text どうやって横並びにするの？	
-<div id="depositModal" class="deposit-modal-overlay" onclick="closeDepositModal(event)">
+横に並ばないのは、なんで？	
+
+.deposit-modal-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    gap: 20px;
+}
+
+/* ボタンの配置・クリック領域  */
+.deposit-modal-close-wrapper {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     
-    <!-- モーダルシート -->
-    <div class="deposit-modal-content">  
+    top: 15px;
+    left: 20px;
 
-      <!-- 入金設定画面 -->
-      <div class="deposit-screen-input">
-        
-        <!-- ヘッダー バツボタン-->
-        <div class="deposit-modal-close-wrapper">
-          <button class="deposit-close-btn" onclick="closeDepositModalForce()"> 
-            <span></span>
-            <span></span>
-          </button>
-        </div> 
-        
-        <div class="header-title">
-          <p class="header-title-text">入金</p>
-        </div>
+    /* ボタンを置く領域 */
+    width: 30px;
+    height: 30px;
+    
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none; 
+}
 
-        <!--入金設定ボディ -->
-        <div class="deposit-modal-body">
+/* ボタン本体 */
+.deposit-close-btn {
+    position: relative;
+    width: 30px;
+    height: 30px;
 
-          <!-- =======================================
-              オートチャージリアルタイム更新バナー
-          ======================================== -->
-          <div class="autocharge-banner-container"> 
-		...	  
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
 
-			  
+/* バツボタン */
+.deposit-close-btn span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 1.5px;
 
-			  
+    top: 50%;
+    left: 50%;
+
+    background-color: #000000;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* １本目の棒「右に４５度回転」 */
+.deposit-close-btn span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.deposit-close-btn span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.eader-title {
+    display: flex;
+    align-items: center;
+}
+
+.header-title-text {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}	  
 
 
 
