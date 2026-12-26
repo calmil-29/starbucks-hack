@@ -9,6 +9,12 @@
 </head>
 <body>
 
+未指定：	
+.deposit-modal-body
+.deposit-menu-list
+.deposit-next-step-btn
+
+	
 /* 第２モーダル全体の背景 */  
 .deposit-modal-overlay {
     position: fixed;
@@ -55,16 +61,89 @@
     transform: translateY(100%);
     transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); /* スムーズなせり上がり */
 }
+	
+/* 入金設定画面 */
+.deposit-screen-input.is-active {
+    display: block;
+}
+	
+/* オートチャージ未設定 */ 	
+.autocharge-banner-container .banner-view-off {
+	display: block;
+}    
+.autocharge-banner-container .banner-view-on {
+    display: none;
+}
+
+/* オートチャージ設定中 */
+.autocharge-banner-container .banner-view-off.is-active {
+	display: none;
+}    
+.autocharge-banner-container .banner-view-on.is-active {
+	display: block;
+}
+	
+/* 選択 */
+.deposit-menu-item {
+    position: relative;
+}
+	
+/* ドロップダウン */
+.deposit-selector-window {
+    position: absolute;
+
+    /* メニューボタンの少し下に配置 */
+    top: 50px;   
+    right: 30px;
+
+    width: max-content;
+
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);   
+    
+    /* 開閉用のz-index（メニューの一覧より手前に出す） */
+    z-index: 10;
+
+    /* アニメーションの初期状態（透明で、少し下に下げておく） */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.deposit-selector-window.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 	
-.deposit-screen-input
-.deposit-modal-body
-.autocharge-banner-container
-.deposit-menu-list
-.deposit-menu-item
-.deposit-selector-window
-.deposit-next-step-btn
     
 
 ※ クラス名もあとでわかりやすくするために変更	
