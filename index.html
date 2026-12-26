@@ -9,6 +9,70 @@
 </head>
 <body>
 
+全体と表示は第１モーダルと同じだから揃えた。deposit-modal-overlay の background-color はかぶらないよう第１に任せている。	
+オートチャージバナーのデザインやる	
+
+/* 第２モーダル全体の背景 */  
+.deposit-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+
+    align-items: flex-end;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; 
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    
+    /* 第１モーダルより手前に（１０） */
+    z-index: 11;
+}
+
+/* 表示状態 */
+.deposit-modal-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    /* クリック判定を有効に戻す */
+    pointer-events: auto; 
+}
+
+/* 白いモーダルシート */
+.deposit-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: calc(100vh - 80px); 
+    height: calc(100dvh - 80px);
+
+    padding: 30px 20px 20px; 
+    box-sizing: border-box;
+    background-color: #fff;
+    border-radius: 20px 20px 0 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); /
+}
+
+/* 表示 */
+.deposit-modal-overlay.is-active .deposit-modal-content {
+    transform: translateY(0); /* 画面内に出現 */
+}
+	
 
 
 
