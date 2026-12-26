@@ -9,18 +9,108 @@
 </head>
 <body>
 
-.autocharge-banner-container
-.banner-view-off
-.banner-view-on
-.banner-text
+未設定
+.banner-text	
 .banner-title
 .banner-sub-title
-.autocharge-summary
-.summary-card-img
-.summary-card-name
-.autocharge-input-btn
-.autocharge-switch
-.autocharge-switch-circle
+	
+/* オートチャージ未設定 */ 	
+.autocharge-banner-container .banner-view-off {
+	display: block;
+}    
+.autocharge-banner-container .banner-view-on {
+    display: none;
+}
+
+/* オートチャージ設定中 */
+.autocharge-banner-container .banner-view-off.is-active {
+	display: none;
+}    
+.autocharge-banner-container .banner-view-on.is-active {
+	display: block;
+}
+
+/* テキスト：¥2,000 入金条件：残高が¥1,000未満 */
+.autocharge-summary {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 20px 0;
+
+    /* JS：文字の改行（\n）を画面に反映させるため */
+    white-space: pre-line;   
+
+}	
+
+/* カード画像：オートチャージ保存用 */
+.summary-card-img {
+    width: 50px;
+    display: none;
+}
+.summary-card-img.is-active {
+    display: block;
+}
+
+/* カード名 */
+.summary-card-name {
+    display: none;
+}
+.summary-card-name.is-active {
+    display: block;
+}	
+
+/* オートチャージ設定入り口ボタン */
+.autocharge-input-btn.is-active {
+    display: none;
+}	
+
+/* スイッチのピル部分 */
+.autocharge-switch {
+    position: relative;
+
+    width: 50px;
+    height: 28px;
+
+    border-radius: 14px;
+
+    /* オフ状態のスイッチ枠の色 */
+    background-color: #ccc; 
+}
+
+/* スイッチの丸 */
+.autocharge-switch-circle  {
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    background-color: white;
+
+    /* オフ状態の位置 */ 
+    transform: translateX(0px);   
+
+    /* スイッチのボタンが動く時間 */
+    transition: transform 0.2s ease; 
+}
+
+/* カラー変更：オン状態のスイッチピル */
+.autocharge-switch.is-on {
+    background-color: #00AF66; 
+}
+
+/* スイッチボタンの移動  */
+.autocharge-switch.is-on .autocharge-switch-circle {
+    transform: translateX(22px); 
+}	
+
+
+
+
+
+
 
 
 
