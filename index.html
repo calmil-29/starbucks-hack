@@ -9,88 +9,147 @@
 </head>
 <body>
 
-横に並ばないのは、なんで？	
 
-.deposit-modal-header {
-    display: flex;
-    align-items: center;
+function openAutochargeModal(event) {
+    
+    if (event) event.stopPropagation();
+
+    // オートチャージ機能が ON状態 なら第３モーダルは非表示
+    if (isAutochargeEnabled) {
+        return;
+    }
+
+    // ==================================
+    // 「編集中の設定」を開始する
+    // ==================================
+
+	// 第１モーダルで現在選ばれているカードを、今回のオートチャージ対象の「初期値」にする
+
+	editingAutoTargetCardType = currentSelectedCardType; 
+
+    // 金額・条件・支払い方法：
+    // すでに保存されている設定を引き継ぐ
+
+    editingAutochargeAmount = autochargeAmount;
+    editingAutochargeCondition = autochargeCondition;
+    editingAutochargeMethod = autochargeMethod;
+
+    // 第３モーダルの「現在表示カード」を最新にする
+
+    renderCurrentCardToAutocharge();
+
+    // ==================================
+	// 前回の確認画面を閉じる
+    // ==================================
+
+	const confirmBox = document.querySelector('.autocharge-screen-confirm');
+
+	if (confirmBox) confirmBox.classList.remove('is-active');
+    
+    // ==================================
+    // 第２モーダルを閉じて第３モーダルを開く
+    // ==================================
+
+    const depositModal = document.getElementById('depositModal');
+    const autochargeModal = document.getElementById('autochargeModal');
+
+    if (depositModal) {
+        depositModal.classList.remove('is-active');
+    }
+
+    if (autochargeModal) {
+        autochargeModal.classList.add('is-active');
+    }
+
+    // ==================================
+    // 「編集中設定」を第３の設定画面に表示する
+    // ==================================
+
+    const allSummaries = document.querySelectorAll('.autocharge-summary');     // 入金条件
+    const amountEl = document.querySelector('.autocharge-value-amount');       // 入金額
+    const conditionEl = document.querySelector('.autocharge-value-condition'); // 入金条件
+    const methodEl = document.querySelector('.autocharge-value-method');       // 支払い方法
+
+    if (amountEl) {
+        amountEl.textContent =`¥${editingAutochargeAmount.toLocaleString()}`;
+    }
+    if (conditionEl) {
+        conditionEl.textContent = `¥${editingAutochargeCondition.toLocaleString()}`;
+    }
+    if (methodEl) {
+        methodEl.textContent = editingAutochargeMethod;
+    }
+
+    // ==================================
+    // サマリーにも「編集中設定」を表示
+    // ==================================　
+
+    allSummaries.forEach(el => {
+        el.textContent = `オートチャージ：¥${editingAutochargeAmount.toLocaleString()}\n` +
+                         `入金条件：残高が¥${editingAutochargeCondition.toLocaleString()}未満` ;
+    });
+
+}
+
+
+function closeDepositModal(event) {
+
+   if (!event) return;
+
+    // 白い中身（'.deposit-modal-content'）がタップされた場合は、完全に処理をブロックして閉じない
+    if (event.target.closest('.deposit-modal-content')) {
+        event.stopPropagation();
+        return;
+    }
+    
+    closeDepositModalForce();
+   
+}
+
+冒頭部分ってここ部分？	
+ <div id="autochargeModal" class="autocharge-modal-overlay" onclick="closeAutochargeModal(event)">
+    <div class="autocharge-modal-content">
+
+      <!-- オートチャージ設定画面 -->
+      <div class="autocharge-screen-input">
+
+	・・・	
+
+/* 第３モーダル全体の背景 */ 
+.autocharge-modal-overlay { 
+    position: fixed;
+    inset: 0;
+
     width: 100%;
-    min-height: 40px;
-    gap: 20px;
-}
+    height: 100vh;
+    height: 100dvh;
 
-/* ボタンの配置・クリック領域  */
-.deposit-modal-close-wrapper {
-    position: absolute;
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    
-    top: 15px;
-    left: 20px;
+    /* 下から出すために下揃え */
+    align-items: flex-end; 
 
-    /* ボタンを置く領域 */
-    width: 30px;
-    height: 30px;
-    
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
-    user-select: none; 
+    opacity: 0;
+    visibility: hidden;  
+    pointer-events: none; 
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+
+    /* 第２モーダルより手間（11） */
+    z-index: 12; 
 }
 
-/* ボタン本体 */
-.deposit-close-btn {
-    position: relative;
-    width: 30px;
-    height: 30px;
-
-    padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+/* 表示状態 */
+.autocharge-modal-overlay.is-active {
+    opacity: 1;
+    visibility:  visible;
+    pointer-events: auto;
 }
 
-/* バツボタン */
-.deposit-close-btn span {
-    position: absolute;
-    display: block;
-    width: 20px;
-    height: 1.5px;
-
-    top: 50%;
-    left: 50%;
-
-    background-color: #000000;
-    border-radius: 2px;
-    pointer-events: none;
-}
-
-/* １本目の棒「右に４５度回転」 */
-.deposit-close-btn span:nth-child(1) {
-    transform: translate(-50%, -50%) rotate(45deg);
-}
-.deposit-close-btn span:nth-child(2) {
-    transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.eader-title {
-    display: flex;
-    align-items: center;
-}
-
-.header-title-text {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #222;
-}	  
-
-
-
-
-
-
+/* 表示 */
+.autocharge-modal-overlay.is-active .autocharge-modal-content {
+    transform: translateY(0); 
+}		  
 
 
 
