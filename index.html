@@ -10,17 +10,10 @@
 <body>
 
 
-function openAutochargeModal(event) {
-
-    if (event) event.stopPropagation();
-
-    console.log("設定ボタンをクリック");
-    console.log("isAutochargeEnabled:", isAutochargeEnabled);
-
-    if (isAutochargeEnabled) {
-        console.log("ON状態のため処理を終了");
-        return;
-    }
+product_detail.html:321 ボタンをクリックした
+product_detail.html:321 Uncaught TypeError: console.log(...) is not a function
+    at HTMLButtonElement.onclick (product_detail.html:321:41)
+onclick @ product_detail.html:321
 
 
 
