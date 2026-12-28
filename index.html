@@ -9,24 +9,16 @@
 </head>
 <body>
 
+こんな感じで整理も足してみたけど。
+.autocharge-summary-left と　.banner-text-on-card のアンダーを揃えるには？地道にpaddingで調整？
 
-	この2つは左側、左寄せ：
-	.banner-title
-	.autocharge-summary
-
-	この3つは右側、右寄せ：
-	.summary-card-img：一番下
-	.summary-card-name　:真ん中
-	.autocharge-switch ：一番上
-	
-	
           <div class="autocharge-banner-container"> 
 
             <!--  オフ状態-->
             <div class="banner-view-off">               
 
               <!-- テキストグループ -->
-              <div class="banner-text">
+              <div class="banner-text-off">
                 <p class="banner-title">オートチャージ設定</p>
                 <p class="banner-sub-title">カードの条件を設定</p>
               </div>
@@ -43,51 +35,110 @@
 
             <!-- オン状態　--> 
             <div class="banner-view-on">
-	
-              <div class="banner-text">
+
+              <!-- 左側 設定内容 -->
+              <div class="banner-text-on-left">
                 <p class="banner-title">オートチャージ</p> 
-                <p class="autocharge-summary">オートチャージ：¥2,000 入金条件：残高が¥1,000未満</p>
-
-                <!-- オートチャージ保存されたカード画像・名前 --> 
-                <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
-                <span class="summary-card-name">Starbucks Card</span>
-              </div>
-
-              <!-- オン状態スイッチ（オフ状態に戻す） -->
-              <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
-                <span class="autocharge-switch-circle"></span>
-              </button> 
-            </div>  
-          </div>   
-
-	だから包んだ方がいいのかなと思って：
-	           <div class="banner-view-on">
-
-              <div class="banner-text-on">
-                <p class="banner-title">オートチャージ</p> 
-                <p class="autocharge-summary">オートチャージ：¥2,000 入金条件：残高が¥1,000未満</p>
+                
+                <!-- 第３と共通クラス名 -->
+                <p class="autocharge-summary autocharge-summary-left">
+                    オートチャージ：¥2,000 入金条件：残高が¥1,000未満
+                </p>
               </div>  
 
+              <!-- 右側 スイッチ・カード情報 -->
               <div class="autocharge-on-right">
-              <!-- オン状態スイッチ（オフ状態に戻す） -->
-              <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
-                <span class="autocharge-switch-circle"></span>
-              </button> 
 
-              <!-- オートチャージ保存されたカード画像・名前 --> 
-              <div class="banner-text-on-card">
-                <span class="summary-card-name">Starbucks Card</span> 
-                <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
-              </div>
+                <!-- スイッチ -->
+                <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
+                  <span class="autocharge-switch-circle"></span>
+                </button> 
+
+                <!-- カード情報 --> 
+                <div class="banner-text-on-card">
+                  <span class="summary-card-name">Starbucks Card</span> 
+                  <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
+                </div>
+
               </div>
 
             </div>  
 
-CSSはこの状態：
+          </div><!-- .autocharge-banner-container -->   	
+	
+/* ========================================
+   第２：オートチャージリアルタイム更新バナー
+======================================== */
+
+/* 共通 */
+
+/* 全体の土台 */
+.autocharge-banner-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 0;
+    margin-bottom: 28px;
+    border-radius: 14px;
+}
+
+.banner-title {
+    font-size: 15px;
+    color: #797979;
+}
+
+/* ========================================
+   オフ状態
+======================================== */
+
+/* 配置 */ 	
+.autocharge-banner-container .banner-view-off {
+    display: flex;
+	flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}  
+
+.autocharge-banner-container .banner-view-off.is-active {
+	display: none;
+}  
+
+/* テキストグループ */
+.banner-text-off {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+/* サブタイトル */
+.banner-sub-title {
+    font-size: 12px;
+    color: #797979;
+}
+
+/* オートチャージ設定入り口ボタン */
+.autocharge-input-btn {
+    color: var(--stb-lightgreen);
+    background-color: #fff;
+    border-radius: 999px;
+    
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid var(--stb-lightgreen);
+    padding: 5px 18px;
+
+    font-size: 15px;
+    font-weight: 500;    
+}
+
 
 /* ========================================
    オン状態
-======================================== */	
+======================================== */
+
 /* 配置 */
 .autocharge-banner-container .banner-view-on.is-active {
 	display: flex;
@@ -104,6 +155,29 @@ CSSはこの状態：
 /* 設定ボタン */
 .autocharge-input-btn.is-active {
     display: none;
+}
+
+/* 左側 設定内容 */
+.banner-text-on-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+}
+
+.autocharge-summary-left {
+    padding-top: 10px;
+}
+
+/* 右側 スイッチ・カード情報 */
+.autocharge-on-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 3px;
 }
 
 /* スイッチボタン配置・設定 */
@@ -150,19 +224,38 @@ CSSはこの状態：
     transform: translateX(22px); 
 }
 
+.banner-text-on-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+/* カード画像 */
+.summary-card-img {
+    display: none;
+    width: 40px;
+    padding: 2px;
+}
+
+/* カード名 */
+.summary-card-name {
+    display: none;
+    
+}
+
 /* カード画像 */
 .summary-card-img.is-active {
     display: block;
-    align-items: center;
 }
 
 /* カード名 */
 .summary-card-name.is-active {
     display: block;
-    align-items: center;
+    font-size: 12px;
+    color: #666;
 }
-
-
 
 	
 
