@@ -9,14 +9,35 @@
 </head>
 <body>
 
-.autocharge-summary {
-    font-size: 13px;
-    color: #666;
-    margin: 0 0 20px 0;
+ <div class="banner-view-on">
 
-    /* JS：文字の改行（\n）を画面に反映させるため */
-    white-space: pre-line;   
-}
+              <!-- 左側 設定内容 -->
+              <div class="banner-text-on-left">
+                <p class="banner-title">オートチャージ</p> 
+                
+                <!-- 第３と共通 サマリー表示 -->
+                <p class="autocharge-summary autocharge-summary-left">
+                    オートチャージ：¥2,000 入金条件：残高が¥1,000未満
+                </p>
+              </div>  
+
+              <!-- 右側 スイッチ・カード情報 -->
+              <div class="autocharge-on-right">
+
+                <!-- スイッチ -->
+                <button class="autocharge-switch" onclick="turnOffAutocharge(event)">
+                  <span class="autocharge-switch-circle"></span>
+                </button> 
+
+                <!-- カード情報 --> 
+                <div class="banner-text-on-card">
+                  <span class="summary-card-name">Starbucks Card</span> 
+                  <img src="images/my-card-main.svg" class="summary-card-img" alt="Starbucks Card">
+                </div>
+
+              </div>
+
+            </div>  
 
 
 
