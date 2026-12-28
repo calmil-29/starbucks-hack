@@ -9,90 +9,138 @@
 </head>
 <body>
 
-.banner-text-on-left に justify-content: space-between; を足し、上下それぞれの余白（margin / padding）を揃えると、HTMLを変えずに赤ラインの上端・下端にピタッと合います。
-
-いまズレている原因
-
-• 左側（.banner-text-on-left）に justify-content: space-between; がないため、設定サマリーが上側に寄ってしまい、右側のカード画像の下端と離れています。
-• .banner-title と .autocharge-summary-left の上下マージン（ブラウザ初期値など）や、.summary-card-img の padding: 2px; が残っているため、赤ラインから数pxずつ浮きます。
-• .banner-view-on.is-active にはすでに align-items: stretch; が入っているので、左右2列の高さ自体は同じになります。あとは各列の中で「上要素を上端へ・下要素を下端へ」押し広げるだけです。
-
-修正するCSS（該当箇所の差し替え）
-
-css
-/* 左側 設定内容：タイトルを上端、サマリーを下端に配置 */
-.banner-text-on-left {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex: 1;
-    min-width: 0;
-}
-
-/* 左側 タイトル：上マージンを消して上赤ラインに合わせる */
-.banner-text-on-left .banner-title {
-    margin: 0;
-    line-height: 1.2;
-}
-
-/* 左側 サマリー表示：上下マージンを消して下赤ラインに合わせる */
-.autocharge-summary.autocharge-summary-left {
-    margin: 0;
-    line-height: 1.3;
-}
-
-/* 右側 スイッチ・カード情報：スイッチを上端、カード情報を下端に配置 */
-.autocharge-on-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-shrink: 0;
-    gap: 8px;
-}
-
-/* スイッチの上余白・枠線をなくして上赤ラインに合わせる */
-.autocharge-switch {
-    position: relative;
-    display: flex;
-    margin: 0;
-    padding: 0;
-    border: none;
-    width: 50px;
-    height: 28px;
-    border-radius: 14px;
-    background-color: #ccc;
-}
-
-/* カード情報：カード名と画像を下端にまとめる */
-.banner-text-on-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 3px;
-}
-
-/* カード画像：下パディングを0にして下赤ラインに合わせる */
-.summary-card-img {
-    display: none;
-    width: 40px;
-    padding: 0;
-}
-
-.summary-card-img.is-active {
-    display: block;
-}
-
-で、できた。
-
-.autocharge-summary.autocharge-summary-left {
-    margin: 0;
-    line-height: 1.3;
-}
+.deposit-modal-body のコメントどう説明すればいいかしっくりこない、なんて役割的に名付ければいい？
 	
-は、.autocharge-summary-left だけだと、.autocharge-summaryに負けてたから強化指名。
+          <!-- 設定画面 -->
+          <div class="deposit-menu-list">
+          
+            <!-- 1. カード選択 -->
+            <div class="deposit-menu-item">
+              
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('card', event)">
 
+                <div class="card-wrapper">
+
+                  <!-- オートチャージが保存されたときの現在選択中カード用 緑バッジ -->　<!-- ここ、オートチャージ先カード印 緑バッジ のがいい？ -->
+                  <span class="charge-badge" id="depositCurrentBadge"></span> 
+
+                  <!-- カード画像 -->
+                  <img src="images/my-card-main.svg"  id="depositCurrentCardImg" class="selector-card-img" alt="メイン">
+                </div>
+
+                <div class="menu-value-box">
+                  <span class="current-name" id="depositCardName">Starbucks Card</span>
+
+                  <!-- 金額下ライン -->
+				          <div class="deposit-card-balance-line">
+				            <span class="current-value" id="depositCardVal">¥0</span>
+				          </div>	
+
+                  <span class="arrow-balance"></span> 
+                </div>  
+              </div>
+
+              <!-- =======================================
+                  カード選択のドロップダウン 
+              ======================================== --> 
+              <div class="deposit-selector-window" id="depositCardWindow">
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージが保存されたときの 緑バッジ -->
+                    <span class="charge-badge" data-card-type="main"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-main.svg" class="selector-card-img" alt="メイン">
+
+                  </div>
+
+                  <span class="deposit-main-card-balance">¥0</span>
+
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージが保存されたときの 緑⚫︎バッジ -->
+                    <span class="charge-badge" data-card-type="sub"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-sub.png" class="selector-card-img" alt="サブ">
+                  </div>
+                  <span class="deposit-sub-card-balance">¥3,500</span>
+                </div>
+                
+              </div>
+
+            </div> 
+
+             <!-- 2. 入金額 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('amount', event)">
+                <span class="menu-label">入金額</span>
+                <div class="menu-value-box">
+                  <span class="current-value">¥1,000</span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- =======================================
+                  入金選択のドロップダウン 
+              ======================================== --> 
+              <div class="deposit-selector-window" id="depositAmountWindow">
+
+                <!-- プリセット金額 -->
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 1000, event)">¥1,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 3000, event)">¥3,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 5000, event)">¥5,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 10000, event)">¥10,000</div>
+ 
+                <!-- 手動入力画面を開く -->
+                <div class="deposit-selector-item" onclick="openCustomAmountModal(event)">
+                  金額を入力
+                </div>
+                
+              </div>
+
+            </div>
+          
+            <!-- 3. 支払い方法 -->
+            <div class="deposit-menu-item">
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('method', event)">
+                <span class="menu-label">支払い方法</span>
+                <div class="menu-value-box">
+                  <span class="current-value">未登録</span>
+                  <span class="arrow-balance"></span> 
+                </div>
+              </div>
+
+              <!-- =======================================
+                  支払い方法選択のドロップダウン 
+              ======================================== --> 
+              <div class="deposit-selector-window" id="depositMethodWindow">
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'Apple Pay', event)">Apple Pay</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'PayPay', event)">PayPay</div>
+              </div>
+            </div>
+
+          </div> <!-- .deposit-menu-list -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
 
 	
     
