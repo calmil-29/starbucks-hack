@@ -9,7 +9,27 @@
 </head>
 <body>
 
+product_detail.js:123 カード情報を復元しました {starbucksCardBalance: 0, subCardBalance: 3500, currentSelectedCardType: 'main', isAutochargeEnabled: true, autoTargetCardType: 'main', …}
+product_detail.js:139 {starbucksCardBalance: 0, subCardBalance: 3500, currentSelectedCardType: 'main', isAutochargeEnabled: true, autoTargetCardType: 'main', …}
+product_detail.js:1463 設定ボタンをクリック
+product_detail.js:1464 isAutochargeEnabled: true
+product_detail.js:1468 ON状態のため処理を終了
 
+
+..autocharge-summary-left でmargin消してるのに検証で確認したら消えていない。
+
+.autocharge-summary {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 20px 0;
+
+    /* JS：文字の改行（\n）を画面に反映させるため */
+    white-space: pre-line;   
+}
+
+.autocharge-summary-left {
+    margin: 0;
+}	
 
 
 
