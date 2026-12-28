@@ -9,15 +9,83 @@
 </head>
 <body>
 
-./product_detail.html
-./index.html
-./Bottom_store.html
-./product-intro.html
-./product_menu.html
-./Bottom_other.html
-./dummy.html
-./Bunner/Bunner_bottom_order.html
-./Bunner/Bunnar_bottom_pay.html
+.banner-text-on-left に justify-content: space-between; を足し、上下それぞれの余白（margin / padding）を揃えると、HTMLを変えずに赤ラインの上端・下端にピタッと合います。
+
+いまズレている原因
+
+• 左側（.banner-text-on-left）に justify-content: space-between; がないため、設定サマリーが上側に寄ってしまい、右側のカード画像の下端と離れています。
+• .banner-title と .autocharge-summary-left の上下マージン（ブラウザ初期値など）や、.summary-card-img の padding: 2px; が残っているため、赤ラインから数pxずつ浮きます。
+• .banner-view-on.is-active にはすでに align-items: stretch; が入っているので、左右2列の高さ自体は同じになります。あとは各列の中で「上要素を上端へ・下要素を下端へ」押し広げるだけです。
+
+修正するCSS（該当箇所の差し替え）
+
+css
+/* 左側 設定内容：タイトルを上端、サマリーを下端に配置 */
+.banner-text-on-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+}
+
+/* 左側 タイトル：上マージンを消して上赤ラインに合わせる */
+.banner-text-on-left .banner-title {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* 左側 サマリー表示：上下マージンを消して下赤ラインに合わせる */
+.autocharge-summary-left {
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* 右側 スイッチ・カード情報：スイッチを上端、カード情報を下端に配置 */
+.autocharge-on-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+/* スイッチの上余白・枠線をなくして上赤ラインに合わせる */
+.autocharge-switch {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: none;
+    width: 50px;
+    height: 28px;
+    border-radius: 14px;
+    background-color: #ccc;
+}
+
+/* カード情報：カード名と画像を下端にまとめる */
+.banner-text-on-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+/* カード画像：下パディングを0にして下赤ラインに合わせる */
+.summary-card-img {
+    display: none;
+    width: 40px;
+    padding: 0;
+}
+
+.summary-card-img.is-active {
+    display: block;
+}
+
+で、できた。
+
 
 	
 
