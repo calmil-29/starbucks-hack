@@ -10,16 +10,62 @@
 <body>
 
 
+未設定
 .deposit-modal-body
 .deposit-menu-list
-.deposit-menu-item
 .menu-clickable-area
-.menu-label
-.menu-value-box
+.menu-label	
+.menu-value-box	
 .current-name
-.current-value
-.deposit-card-balance-line
-.arrow-balance
+.current-value	
+	
+/* 選択 */
+.deposit-menu-item {
+    position: relative;
+}
+
+/* 金額下ライン */
+.deposit-card-balance-line {
+    display: inline-block;
+    border-bottom: 0.5px solid #989797 ; 
+    width: 150px;
+}  
+	
+/* オートチャージ先カードを示すラインカラー */
+.deposit-card-balance-line.is-active {
+    display: inline-block;
+    border-bottom: 0.5px solid #00AF66 ;
+    width: 150px;
+}
+
+	
+.arrow-balance は 下向き矢印。
+共通で作って、配置は書く指定にする。
+	
+で、今、実際に配置してるのは第１モーダルの１箇所のみ、この矢印の形と動きを第２（入金）、第３（オートチャージ）にも指定するにはどこを共通化して分ける？
+/* 下向きき矢印 閉じているとき */
+.qr-arrow-balance { 
+    position: absolute;
+    right: 3px;
+    top: 5px;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 1.5px solid var(--stb-text-gray);
+    border-right: 1.5px solid var(--stb-text-gray);
+
+    /* 下向き矢印 */
+    transform: rotate(135deg);
+
+    pointer-events: none;
+}
+
+/* 上向き矢印 開いているとき */
+.qr-balance-wrapper.is-active .qr-arrow-balance {
+    transform: rotate(-45deg);
+}
+	
 
 
 
