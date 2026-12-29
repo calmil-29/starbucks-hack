@@ -9,59 +9,74 @@
 </head>
 <body>
 
-// 第3モーダル：すべてのドロップダウンと矢印を閉じる
-function closeAllAutochargeSelectorWindows() {
-
-    const allWindows = document.querySelectorAll(
-        '#autochargeModal .deposit-selector-window'
-    );
-
-    allWindows.forEach(win => {
-        win.classList.remove('is-active');
-    });
-
-    const allArrows = document.querySelectorAll(
-        '#autochargeModal .autocharge-arrow-icon'
-    );
-
-    allArrows.forEach(arrow => {
-        arrow.classList.remove('is-upward');
-    });
-}
-
-
-// 第3モーダル：ドロップダウンを開く
 function toggleAutochargeWindow(type, event) {
-
     if (event) event.stopPropagation();
 
-    // 他の別窓と矢印を全部閉じる
-    closeAllAutochargeSelectorWindows();
+    // 【第３モーダル】のid名（#autochargeModal）を基準にして、その中の別窓を指差しして掴む
+    // １文字の頭文字を大文字にする（card → Card）を使ってIDを作る
 
-    // 開きたい別窓を探す
     const upperType = type.charAt(0).toUpperCase() + type.slice(1);
-    const targetId = `autocharge${upperType}Window`;
-
-    const targetWindow = document.getElementById(targetId);
+    const targetWindow = document.querySelector(`#autochargeModal #autocharge${upperType}Window`);
 
     if (targetWindow) {
         targetWindow.classList.add('is-active');
-
-        // 対応する矢印を上向きにする
-        const menuItem = targetWindow.closest('.autocharge-menu-item');
-        const arrow = menuItem?.querySelector('.autocharge-arrow-icon');
-
-        if (arrow) {
-            arrow.classList.add('is-upward');
-        }
     }
 }
 
+const autochargeModal = document.getElementById('autochargeModal');
 
 
-toggleAutochargeWindow()
-autochargeModal のクリック監視
-closeAutochargeModal() と closeAutochargeModalForce()
+// カード選択窓の中をタップしたか、窓の外をタップしたかを判定して閉じる
+if (autochargeModal) {
+    autochargeModal.addEventListener('click' , function(event) {
+
+        // 現在開いている第3モーダルのカード選択窓を取得
+        const activeWindow = document.querySelector(
+            '.deposit-selector-window.is-active'
+        );
+
+        // カードの選択肢が開いてるときだけ処理する
+        if (activeWindow) {
+
+            // カード選択肢の「中」をタップした場合
+            if (event.target.closest('.deposit-selector-window')) {
+
+                // 何もしない
+                return;
+            
+                } else {
+
+                activeWindow.classList.remove('is-active');
+
+                event.stopPropagation();
+            }
+        }
+        
+    }, { capture: true });
+} 
+
+    
+function closeAutochargeModal(event) {
+
+    if (event && event.target !== event.currentTarget) return; 
+    closeAutochargeModalForce();
+}
+
+function closeAutochargeModalForce() {
+
+    const autochargeModal = document.getElementById('autochargeModal');
+    if (autochargeModal) {
+        autochargeModal.classList.remove('is-active'); 
+    }
+}    
+
+    
+
+
+
+
+
+
 第3モーダル内のドロップダウンを閉じている処理
 
     
