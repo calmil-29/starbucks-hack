@@ -9,20 +9,307 @@
 </head>
 <body>
 
-12/29
-NEXT 第２、第３の 矢印配置とJSで動きの指定　第１と同じ！
-arrow-icon-downward deposit-arrow-icon
-arrow-icon-downward autocharge-arrow-icon
 
+第１では下向き矢印の箇所は一つだけになる。矢印の場所指名で.qr-balance-wrapperを使っている。でも第２では直接矢印のクラス名で指定してるけど、この違いは何？
+てか、今順番狂って、第２の矢印ではHTMLとJSの処理を足した状態、今からCSSで、is-upward つけ外しの指定するけど、第２は直接矢印のクラス名で書けばいいの？
 
-function closeAllSelectorWindows() {
+第１：
+<div class="qr-balance-wrapper" onclick="toggleCardSelector(event)"> 
 
+<!-- 金額 + 下ライン -->
+<!-- オートチャージ保存時 金額下ラインカラー変更 --> 
+<span class="qr-card-balance">¥0</span>
+
+<!-- 下向き矢印 --> 
+<span class="arrow-icon-downward qr-arrow-icon"></span>
+
+</div><!-- .qr-balance-wrapper -->	
+	
+共通：	
+/* 下向き矢印 */
+.arrow-icon-downward {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 1.5px solid var(--stb-text-gray);
+    border-right: 1.5px solid var(--stb-text-gray);
+
+    /* 下向き矢印 */
+    transform: rotate(135deg);
+   
+
+    pointer-events: none;
+}
+
+/* 上向き矢印 */
+.arrow-icon-downward.is-upward {
+    transform: rotate(-45deg);
+}
+
+第１：
+/* 配置 下向きき矢印 閉じているとき */
+.qr-arrow-icon {   
+    right: 3px;
+    top: 5px;
+}
+
+/* 上向き矢印 開いているとき */
+.qr-balance-wrapper.is-upward .qr-arrow-icon {
+    transform: rotate(-45deg);
+}
+
+function toggleCardSelector(event) {
+    // タップの衝撃波がモーダル全体に伝わるのを止める
+    if(!event) return;
+    event.stopPropagation();
+
+    // カード選択ドロップダウン
+    const selectorWindow = document.querySelector('.qr-card-selector-window');
+
+    // カード選択の「v / ^」部分
+    const balanceWrapper = document.querySelector('.qr-balance-wrapper');
+
+    if (selectorWindow) {
+        // カード選択窓を開閉
+        selectorWindow.classList.toggle('is-active');
+    }    
+
+    // カード選択の矢印
+    if (balanceWrapper) {
+            balanceWrapper.classList.toggle('is-upward');
+    }
+}
+
+const qrModal = document.getElementById('qrModal');
+
+// 第１モーダルが存在するページだけ処理する
+// カード選択窓の中をタップしたか、窓の外をタップしたかを判定して閉じる
+if (qrModal) {
+
+    qrModal.addEventListener('click' , function(event) {
+
+        // 現在開いている第１モーダルのカード選択窓を取得
+        const activeWindow = document.querySelector(
+            '.qr-card-selector-window.is-active'
+        );
+
+        // カードの選択肢が開いてるときだけ処理する
+        if (activeWindow) {
+
+            // カード選択肢の「中」をタップした場合
+            if (event.target.closest('.qr-card-selector-window')) {
+
+                // 何もしない
+                return;
+            
+            } else {
+
+                activeWindow.classList.remove('is-active');
+
+                // カード選択の矢印を「v」に戻す
+                const balanceWrapper = document.querySelector('.qr-balance-wrapper');
+
+                if (balanceWrapper) {
+                    balanceWrapper.classList.remove('is-upward');
+                }
+
+                event.stopPropagation();
+            }
+        }
+    }, { capture: true });
+
+第２：
+          <div class="deposit-menu-list">
+          
+            <!-- 1. カード選択 -->
+            <div class="deposit-menu-item">
+              
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('card', event)">
+
+                <div class="card-wrapper">
+
+                  <!-- オートチャージ先カードを示す緑バッジ -->
+                  <span class="charge-badge" id="depositCurrentBadge"></span> 
+
+                  <!-- カード画像 -->
+                  <img src="images/my-card-main.svg"  id="depositCurrentCardImg" class="selector-card-img" alt="メイン">
+
+                </div>
+
+                <div class="menu-value-box">
+
+                  <span class="current-name" id="depositCardName">Starbucks Card</span>
+
+                  <!-- 金額下ライン -->
+				          <div class="deposit-card-balance-line">
+				            <span class="current-value" id="depositCardVal">¥0</span>
+				          </div>	
+
+                  <!-- 下向き矢印 -->
+                  <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+
+                </div> 
+
+              </div>
+
+              <!-- =======================================
+                  カード選択のドロップダウン 
+              ======================================== --> 
+
+              <div class="deposit-selector-window" id="depositCardWindow">
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="main"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-main.svg" class="selector-card-img" alt="メイン">
+
+                  </div>
+
+                  <span class="deposit-main-card-balance">¥0</span>
+
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="sub"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-sub.png" class="selector-card-img" alt="サブ">
+                  </div>
+                  <span class="deposit-sub-card-balance">¥3,500</span>
+                </div>
+                
+              </div>
+
+            </div> 
+
+             <!-- 2. 入金額 -->
+            <div class="deposit-menu-item">
+
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('amount', event)">
+
+                <span class="menu-label">入金額</span>
+
+                <div class="menu-value-box">
+
+                  <span class="current-value">¥1,000</span>
+
+                  <!-- 下向き矢印 -->
+                  <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+                  
+                </div>
+
+              </div>
+
+              <!-- =======================================
+                  入金選択のドロップダウン 
+              ======================================== --> 
+
+              <div class="deposit-selector-window" id="depositAmountWindow">
+
+                <!-- プリセット金額 -->
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 1000, event)">¥1,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 3000, event)">¥3,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 5000, event)">¥5,000</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('amount', 10000, event)">¥10,000</div>
+ 
+                <!-- 手動入力画面を開く -->
+                <div class="deposit-selector-item" onclick="openCustomAmountModal(event)">
+                  金額を入力
+                </div>
+                
+              </div>
+
+            </div>
+          
+            <!-- 3. 支払い方法 -->
+            <div class="deposit-menu-item">
+
+              <div class="menu-clickable-area" onclick="toggleDepositWindow('method', event)">
+
+                <span class="menu-label">支払い方法</span>
+
+                <div class="menu-value-box">
+
+                  <span class="current-value">未登録</span>
+
+                  <!-- 下向き矢印 -->
+                  <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+
+                </div>
+
+              </div>
+
+              <!-- =======================================
+                  支払い方法選択のドロップダウン 
+              ======================================== --> 
+
+              <div class="deposit-selector-window" id="depositMethodWindow">
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'Apple Pay', event)">Apple Pay</div>
+                <div class="deposit-selector-item" onclick="selectDepositOption('method', 'PayPay', event)">PayPay</div>
+
+              </div>
+
+            </div>
+
+          </div> <!-- .deposit-menu-list -->
+
+	function closeAllSelectorWindows() {
+
+    // すべてのドロップダウンを閉じる
     const allWindows = document.querySelectorAll('.deposit-selector-window');
 
     allWindows.forEach(win => {
         win.classList.remove('is-active');
     });
+
+    // 全ての矢印を下向きに戻す
+    const allArrows = document.querySelectorAll('.deposit-arrow-icon');
+
+    allArrows.forEach(arrow => {
+        arrow.classList.remove('is-upwards');
+    });
 }
+
+function toggleDepositWindow(type, event) {   
+    if (event) event.stopPropagation(); 
+
+    // 他の別窓と矢印を全部閉じる
+    closeAllSelectorWindows();
+    
+    // 開きたい別枠を探す
+    const upperType = type.charAt(0).toUpperCase() + type.slice(1); 
+    const targetId = `deposit${upperType}Window`;
+
+    // 開く
+    const targetWindow = document.getElementById(targetId); 
+
+    if (targetWindow) {
+        targetWindow.classList.add('is-active');
+
+        // 対応する矢印を上向きにする
+        const menuItem = targetWindow.closest('.deposite-menu-item');
+        const arrow = menuItem?.querySelector('.deposit-arrow-icon');
+
+        if (arrow) {
+            arrow.classList.add('is-upward');
+        }
+    }
+}	
+
+	
+
+	
 	
 	
 
