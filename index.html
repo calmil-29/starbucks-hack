@@ -9,44 +9,7 @@
 </head>
 <body>
 
-function toggleAutochargeWindow(type, event) {
-    if (event) event.stopPropagation();
-
-    // 第3モーダル内のドロップダウンと矢印をすべて閉じる
-    const allWindows = document.querySelectorAll(
-        '#autochargeModal .deposit-selector-window'
-    );
-
-    allWindows.forEach(win => {
-        win.classList.remove('is-active');
-    });
-
-    const allArrows = document.querySelectorAll(
-        '#autochargeModal .autocharge-arrow-icon'
-    );
-
-    allArrows.forEach(arrow => {
-        arrow.classList.remove('is-upward');
-    });
-
-    // 開きたい別窓を探す
-    const upperType = type.charAt(0).toUpperCase() + type.slice(1);
-    const targetWindow = document.querySelector(
-        `#autochargeModal #autocharge${upperType}Window`
-    );
-
-    if (targetWindow) {
-        targetWindow.classList.add('is-active');
-
-        // 対応する矢印を上向きにする
-        const menuItem = targetWindow.closest('.autocharge-menu-item');
-        const arrow = menuItem?.querySelector('.autocharge-arrow-icon');
-
-        if (arrow) {
-            arrow.classList.add('is-upward');
-        }
-    }
-}
+オートチャージ保存時 テキストの表示　は、オートチャージを有効にしたとき、オートチャージ先のカードを選択してる状態だと、ヒーロー画面と第１モーダルのカードタイトル上部に「オートチャージ設定中」のテキストを表示させてるって説明にしたい場合、どう書けばいい？
 
 
 
