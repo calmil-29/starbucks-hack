@@ -15,21 +15,13 @@ arrow-icon-downward deposit-arrow-icon
 arrow-icon-downward autocharge-arrow-icon
 
 
-function toggleDepositWindow(type, event) {   
-    if (event) event.stopPropagation(); 
+function closeAllSelectorWindows() {
 
-    // 他の別窓を全部閉じる
-    closeAllSelectorWindows();
-    
-    // 開きたい別枠を探す
-    const upperType = type.charAt(0).toUpperCase() + type.slice(1); 
-    const targetId = `deposit${upperType}Window`;
+    const allWindows = document.querySelectorAll('.deposit-selector-window');
 
-    // 開く
-    const targetWindow = document.getElementById(targetId); 
-    if (targetWindow) {
-        targetWindow.classList.add('is-active');
-    }
+    allWindows.forEach(win => {
+        win.classList.remove('is-active');
+    });
 }
 	
 	
