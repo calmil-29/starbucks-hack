@@ -9,14 +9,16 @@
 </head>
 <body>
 
+Geminiとここまで整理して並べたけど（こっちのほうがわかりやすい構造になったぞー）、矢印の配置がうまくいかない。	
+.current-value の右隣に .deposit-arrow-icon を置くには？	
 
-カード選択 .current-name、.current-value と 入金額・支払い方法 .menu-label、current-value　それぞれ縦並び、.deposit-arrow-icon は .current-value　と横並びにしたい場合は？
+         <!-- 各メニュー項目の一覧 -->
           <div class="deposit-menu-list">
           
             <!-- 1. カード選択 -->
             <div class="deposit-menu-item">
               
-              <div class="menu-clickable-area" onclick="toggleDepositWindow('card', event)">
+              <div class="menu-clickable-area is-card" onclick="toggleDepositWindow('card', event)">
 
                 <div class="card-wrapper">
 
@@ -28,18 +30,22 @@
 
                 </div>
 
-                <div class="menu-value-box">
+                <!-- 右側を縦２段にする箱 -->
+                <div class="menu-text-group">
 
-                  <!-- カード名 -->
+                  <!-- 上段 カード名 -->
                   <span class="current-name" id="depositCardName">Starbucks Card</span>
 
-                  <!-- カード残高・下線 -->
+                  <!-- 下段　残高と矢印 -->
 				          <div class="deposit-card-balance-line">
-				            <span class="current-value" id="depositCardVal">¥0</span>
-				          </div>	
 
-                  <!-- 下向き矢印 -->
-                  <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+                    <!-- カード残高・下ライン -->
+				            <span class="current-value" id="depositCardVal">¥0</span>
+
+                    <!-- 下向き矢印 -->
+                    <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+
+				          </div>	
 
                 </div> 
 
@@ -88,8 +94,10 @@
 
               <div class="menu-clickable-area" onclick="toggleDepositWindow('amount', event)">
 
+                <!-- 上段ラベル -->
                 <span class="menu-label">入金額</span>
 
+                <!-- 下段 値と矢印 -->
                 <div class="menu-value-box">
 
                   <span class="current-value">¥1,000</span>
@@ -127,8 +135,10 @@
 
               <div class="menu-clickable-area" onclick="toggleDepositWindow('method', event)">
 
+                <!-- 上段ラベル -->
                 <span class="menu-label">支払い方法</span>
 
+                <!-- 下段 値と矢印 -->
                 <div class="menu-value-box">
 
                   <span class="current-value">未登録</span>
@@ -154,6 +164,90 @@
             </div>
 
           </div> <!-- .deposit-menu-list -->
+
+	/* 3つの設定項目を縦に並べる領域 */
+.menu-clickable-area {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+/* カード選択だけ　左にカード画像・右にテキスト横並び */
+.menu-clickable-area.is-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-text-group {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ３項目共通 値と下向き矢印を横並び */
+.menu-value-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    box-sizing: border-box;
+    gap: 8px;
+}
+
+/* 矢印の位置 */
+.deposit-arrow-icon {
+   margin: 0; 
+   flex-shrink: 0
+}
+
+/* 各メニュー項目 */
+.deposit-menu-item {
+    position: relative;
+    width: 100%;    
+}
+
+/* 項目名 */
+.menu-label {
+    font-size: 14px;
+}
+
+/* カード残高の下線 */
+.deposit-card-balance-line {
+    display: inline-block;
+    border-bottom: 0.5px solid #989797 ; 
+    width: 150px;
+}  
+
+/* オートチャージ対象カードの下線 */
+.deposit-card-balance-line.is-active {
+    display: inline-block;
+    border-bottom: 0.5px solid #00AF66 ;
+    width: 150px;
+}
+
+/* メニュー項目名 */
+.menu-label {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* カード名 */
+.current-name {
+    font-size: 14px;
+    font-weight: 500;
+}   
+
+/* 選択中の値 */
+.current-value {
+    font-size: 14px;
+    font-weight: 500;
+}
+
 
 
 
