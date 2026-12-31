@@ -9,6 +9,31 @@
 </head>
 <body>
 
+function renderAutochargeUI() {
+    ...
+    
+    const qrBalanceWrapper = document.querySelector(
+        '#qrModal .qr-balance-wrapper'
+    );
+
+    const depositLine = document.querySelector(
+        '#depositModal .deposit-card-balance-line'
+    );
+
+    if (qrBalanceWrapper) {
+        qrBalanceWrapper.classList.toggle(
+            'is-active',
+            isQrTarget
+        );
+    }
+
+    if (depositLine) {
+        depositLine.classList.toggle(
+            'is-active',
+            isDepositTarget
+        );
+
+    }
 
 
     
