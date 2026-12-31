@@ -20,10 +20,27 @@ NEXT
     
 .current-value  の間を狭めるには？
 
-あと、スマホで見た時カードのしたラインが表示されない。オートチャージ設定中のしたラインのカラー変更とオートチャージ先カード以外のときも表示はできている。
-<div class="menu-value-box deposit-card-balance-line">    
-.menu-value-box を追加したから？ オートチャージ先カードを示す下ラインの切り替えは .deposit-card-balance-line で、通常時は共通クラス名でまとめればいいと思ったんだけど。  
-    
+あと、スマホで見た時にカードの下ラインが表示されない（PCでは表示される）。でも、オートチャージ設定後のオートチャージ先を示す下ラインのカラー変更の表示はPCでもスマホでもできてる。
+.menu-value-box を追加したから？ オートチャージ先カードを示す下ラインの切り替えは .deposit-card-balance-line に任せて、通常時は共通クラス名 .menu-value-box でまとめればいいと思ったんだけど。  
+        
+                <div class="menu-text-group">
+
+                  <!-- 上段 カード名 -->
+                  <span class="current-name" id="depositCardName">Starbucks Card</span>
+
+                  <!-- 下段　残高と矢印 -->
+				          <div class="menu-value-box deposit-card-balance-line">
+
+                    <!-- カード残高・下ライン -->
+				            <span class="current-value" id="depositCardVal">¥0</span>
+
+                    <!-- 下向き矢印 -->
+                    <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+
+				          </div>	
+
+                </div>     
+
 
 
 
