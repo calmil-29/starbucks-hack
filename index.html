@@ -9,16 +9,116 @@
 </head>
 <body>
 
-次へのボタンの配置ここもdivで囲った方がいい？
+
+次へボタンできた。
+/* 配置領域 */
+.deposit-next-step-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+
+}
+
+.deposit-next-step-btn {
+    color: #fff;
+    background-color: #00A862;
+    border-radius: 999px;
     
-</div> <!-- .deposit-menu-list -->
-          
-          <!-- 「次へ」ボタン -->
-          <button class="deposit-next-step-btn" onclick="goToDepositConfirm(event)">次へ</button> 
+    width: 30%;
+    max-width: 100%;
+    box-sizing: border-box;
 
-        </div><!-- .deposit-modal-body -->    
+    padding: 12px 20px;
+    border: none;
 
-      </div><!-- .deposit-screen-input -->  
+    font-size: 18px;   
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);   
+}
+
+次、ドロップダウン。
+カード選択の画像とドロップダウンの画像を同じクラス名にしてるんだけど、親指名の子指名よりも大きさを別々に指定したいからクラス名変えた方いい？ 
+
+ <div class="deposit-selector-window" id="depositCardWindow">
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="main"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-main.svg" class="selector-card-img" alt="メイン">
+
+                  </div>
+
+                  <span class="deposit-main-card-balance">¥0</span>
+
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="sub"></span>
+
+                    <!-- カード画像 -->
+                    <img src="images/my-card-sub.png" class="selector-card-img" alt="サブ">
+                  </div>
+                  <span class="deposit-sub-card-balance">¥3,500</span>
+                </div>
+                
+              </div>
+
+            </div><!-- .deposit-menu-item -->    
+    
+
+/* 配置 */
+.deposit-selector-window {
+    position: absolute;
+
+    top: 0px;   
+    left: 70px;
+
+    width: max-content;
+
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 13px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);   
+    
+    /* 開閉用のz-index（メニューの一覧より手前に出す） */
+    z-index: 10;
+
+    /* アニメーションの初期状態（透明で、少し下に下げておく） */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.deposit-selector-window.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+
+/* 別枠内 */
+.deposit-selector-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 10px;
+    font-size: 12px;
+    color: #333333;
+    cursor: pointer;
+}
+    
+
+    
     
 
     
