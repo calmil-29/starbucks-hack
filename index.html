@@ -13,8 +13,125 @@
 NEXT
 
 オートチャージモーダルCSS!
+
+ここの .current-card-img に
+.current-card-img {
+    transform: translate(0px, 5px);
+}
     
+で
+
+上下左右の位置決めしてたんだけど。
+img 全体だと：
+/* 第２、３共通 */
+.selector-card-img {
+    width: 50px;
+    height: auto;
+    border-radius: 4px;
+
+    /* 画像が歪むのを防ぐ */
+    object-fit: contain; 
+}  
+
+/* カード配置 */
+.card-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.current-card-img {
+    transform: translate(0px, 5px);
+}    
     
+
+    
+<div class="deposit-menu-item">
+              
+              <div class="menu-clickable-area is-card" onclick="toggleDepositWindow('card', event)">
+
+                <div class="card-wrapper">
+
+                  <!-- オートチャージ先カードを示す緑バッジ -->
+                  <span class="charge-badge" id="depositCurrentBadge"></span> 
+
+                  <!-- カード画像 -->
+                  <img 
+                      src="images/my-card-main.svg"  
+                      id="depositCurrentCardImg" 
+                      class="selector-card-img current-card-img" 
+                      alt="メイン"
+                  >
+
+                </div>
+
+                <!-- 右側を縦２段にする箱 -->
+                <div class="menu-text-group">
+
+                  <!-- 上段 カード名 -->
+                  <span class="current-name" id="depositCardName">Starbucks Card</span>
+
+                  <!-- 下段　残高と矢印 -->
+				          <div class="menu-value-box deposit-card-balance-line">
+
+                    <!-- カード残高 -->
+				            <span class="current-value" id="depositCardVal">¥0</span>
+
+                    <!-- 下向き矢印 -->
+                    <span class="arrow-icon-downward deposit-arrow-icon"></span> 
+
+				          </div>	
+
+                </div> 
+
+              </div>
+
+              <!-- =======================================
+                  カード選択のドロップダウン 
+              ======================================== --> 
+
+              <div class="deposit-selector-window" id="depositCardWindow">
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'main', event)">
+
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="main"></span>
+
+                    <!-- カード画像 -->
+                    <img 
+                        src="images/my-card-main.svg" 
+                        class="selector-card-img dropdown-card-img" 
+                        alt="メイン"
+                    >
+                  </div>
+
+                  <span class="deposit-main-card-balance">¥0</span>
+
+                </div>
+
+                <div class="deposit-selector-item" onclick="selectDepositOption('card', 'sub', event)">
+                  <div class="card-wrapper">
+
+                    <!-- オートチャージ先カードを示す緑バッジ -->
+                    <span class="charge-badge" data-card-type="sub"></span>
+
+                    <!-- カード画像 -->
+                    <img 
+                        src="images/my-card-sub.png" 
+                        class="selector-card-img dropdown-card-img" 
+                        alt="サブ"
+                    >
+
+                  </div>
+
+                  <span class="deposit-sub-card-balance">¥3,500</span>
+
+                </div>
+                
+              </div>
+
+            </div><!-- .deposit-menu-item -->    
     
 
     
