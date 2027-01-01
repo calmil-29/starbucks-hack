@@ -9,46 +9,9 @@
 </head>
 <body>
 
-ここは入金画面と同じ。だけど、一応共有。
-	
-  <div id="autochargeModal" class="autocharge-modal-overlay" onclick="closeAutochargeModal(event)">
 
-    <!-- モーダルシート -->
-    <div class="autocharge-modal-content">
-
-      <!-- オートチャージ設定画面 -->
-      <div class="autocharge-screen-input">
-      
-        <!-- ヘッダー -->
-        <div class="autocharge-modal-header">
-
-          <!-- 閉じるボタン -->
-          <div class="autocharge-close-wrapper">
-
-            <button class="autocharge-close-btn" onclick="closeAutochargeModalForce()">
-              <span></span>
-              <span></span>
-            </button>  
-
-          </div>
-
-          
-          <div class="header-title">
-
-            <p class="header-title-text">オートチャージ</p>
-
-          </div>
-          
-        </div>
-<!-- ここまでをヘッダーとして整理 -->
-		  
-        <!-- 設定画面のメインコンテンツ --> 
-        <div class="autocharge-modal-body">
-		...	
-
-
-/* 第３モーダル全体の背景 */ 
-.autocharge-modal-overlay { 
+/* 第２モーダル全体の背景 */  
+.deposit-modal-overlay {
     position: fixed;
     inset: 0;
 
@@ -59,28 +22,28 @@
     display: flex;
     justify-content: center;
 
-    /* 下から出すために下揃え */
-    align-items: flex-end; 
+    align-items: flex-end;
 
     opacity: 0;
-    visibility: hidden;  
+    visibility: hidden;
     pointer-events: none; 
 
     transition: opacity 0.4s ease, visibility 0.4s ease;
-
-    /* 第２モーダルより手間（11） */
-    z-index: 12; 
+    
+    /* 第１モーダルより手前に（１０） */
+    z-index: 11;
 }
 
 /* 表示状態 */
-.autocharge-modal-overlay.is-active {
+.deposit-modal-overlay.is-active {
     opacity: 1;
-    visibility:  visible;
-    pointer-events: auto;
+    visibility: visible;
+    /* クリック判定を有効に戻す */
+    pointer-events: auto; 
 }
 
 /* 白いモーダルシート */
-.autocharge-modal-content {
+.deposit-modal-content {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -100,24 +63,24 @@
     overscroll-behavior-y: contain;
 
     transform: translateY(100%);
-    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); /
+    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); 
 }
 
 /* 表示 */
-.autocharge-modal-overlay.is-active .autocharge-modal-content {
+.deposit-modal-overlay.is-active .deposit-modal-content {
     transform: translateY(0); 
 }
 
-/* オートチャージ設定画面 */
-.autocharge-screen-input.is-active {
+/* 入金設定画面 */
+.deposit-screen-input.is-active {
     display: block;
 }
 
 /* ========================================
-   ヘッダー
+    ヘッダー
 ======================================== */
 
-.autocharge-modal-header {
+.deposit-modal-header {
     display: flex;
     align-items: center;
     width: 100%;
@@ -127,14 +90,11 @@
 }
 
 /* ボタンの配置・クリック領域  */
-.autocharge-close-wrapper {
+.deposit-modal-close-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    
-    top: 15px;
-    left: 20px;
 
     /* ボタンを置く領域 */
     width: 30px;
@@ -146,7 +106,7 @@
 }
 
 /* ボタン本体 */
-.autocharge-close-btn {
+.deposit-close-btn {
     position: relative;
     width: 30px;
     height: 30px;
@@ -158,7 +118,7 @@
 }
 
 /* バツボタン */
-.autocharge-close-btn span {
+.deposit-close-btn span {
     position: absolute;
     display: block;
     width: 20px;
@@ -173,13 +133,25 @@
 }
 
 /* １本目の棒「右に４５度回転」 */
-.autocharge-close-btn span:nth-child(1) {
+.deposit-close-btn span:nth-child(1) {
     transform: translate(-50%, -50%) rotate(45deg);
 }
-.autocharge-close-btn span:nth-child(2) {
+.deposit-close-btn span:nth-child(2) {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+/* ヘッダータイトル 配置 */
+.header-title {
+    display: flex;
+    align-items: center;
+}
+
+/* ヘッダータイトル */
+.header-title-text {
+    margin: 0;
+    font-size: 15px;
+    color: var(--stb-text-gray);
+}
 
 			
 	
