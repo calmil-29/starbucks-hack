@@ -9,14 +9,9 @@
 </head>
 <body>
 
-//【防波堤（ガードクローズ）】もし DOM要素がまだ画面に存在しない場合は、ここで処理を中断する
-    if (!currentLabel) {
-        console.warn(`看板が見つかりません。listCrass: ${listClass}, menuIndex: ${menuIndex}`);
-        return;
-    }	
+	
 
-
-// UI更新対策のリストと項目クラスを特定
+    // UI更新対策のリストと項目クラスを特定
     const listClass = isAutocharge 
         ? '.autocharge-menu-list'
         : '.deposit-menu-list'; 
@@ -29,8 +24,15 @@
     const currentLabel = document.querySelector(
         `${listClass} ${itemClass}:nth-child(${menuIndex}) .current-value`
     );
-	
 
+    //【防波堤（ガードクローズ）】もし DOM要素がまだ画面に存在しない場合は、ここで処理を中断する
+    if (!currentLabel) {
+        console.warn(`看板が見つかりません。listCrass: ${listClass}, menuIndex: ${menuIndex}`);
+        return;
+    }
+
+
+	
 function toggleAutochargeWindow(type, event) {
     if (event) event.stopPropagation();
 
