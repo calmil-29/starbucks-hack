@@ -9,298 +9,179 @@
 </head>
 <body>
 
+ここは入金画面と同じ。だけど、一応共有。
 	
+  <div id="autochargeModal" class="autocharge-modal-overlay" onclick="closeAutochargeModal(event)">
 
-    // UI更新対策のリストと項目クラスを特定
-    const listClass = isAutocharge 
-        ? '.autocharge-menu-list'
-        : '.deposit-menu-list'; 
+    <!-- モーダルシート -->
+    <div class="autocharge-modal-content">
 
-    const itemClass = isAutocharge
-        ? 'autocharge-menu-item'
-        : 'deposit-menu-item;'    
-       
-    // 文字を書き換える対象を取得    
-    const currentLabel = document.querySelector(
-        `${listClass} ${itemClass}:nth-child(${menuIndex}) .current-value`
-    );
+      <!-- オートチャージ設定画面 -->
+      <div class="autocharge-screen-input">
+      
+        <!-- ヘッダー -->
+        <div class="autocharge-modal-header">
 
-    //【防波堤（ガードクローズ）】もし DOM要素がまだ画面に存在しない場合は、ここで処理を中断する
-    if (!currentLabel) {
-        console.warn(`看板が見つかりません。listCrass: ${listClass}, menuIndex: ${menuIndex}`);
-        return;
-    }
+          <!-- 閉じるボタン -->
+          <div class="autocharge-close-wrapper">
 
+            <button class="autocharge-close-btn" onclick="closeAutochargeModalForce()">
+              <span></span>
+              <span></span>
+            </button>  
 
-	
-function toggleAutochargeWindow(type, event) {
-    if (event) event.stopPropagation();
+          </div>
 
-    // 第3モーダル内のドロップダウンと矢印をすべて閉じる
-    const allWindows = document.querySelectorAll(
-        '#autochargeModal .deposit-selector-window'
-    );
+          
+          <div class="header-title">
 
-    allWindows.forEach(win => {
-        win.classList.remove('is-active');
-    });
+            <p class="header-title-text">オートチャージ</p>
 
-    const allArrows = document.querySelectorAll(
-        '#autochargeModal .autocharge-arrow-icon'
-    );
+          </div>
+          
+        </div>
+<!-- ここまでをヘッダーとして整理 -->
+		  
+        <!-- 設定画面のメインコンテンツ --> 
+        <div class="autocharge-modal-body">
+		...	
 
-    allArrows.forEach(arrow => {
-        arrow.classList.remove('is-upward');
-    });
 
-    // 開きたい別窓を探す
-    const upperType = type.charAt(0).toUpperCase() + type.slice(1);
-    const targetWindow = document.querySelector(
-        `#autochargeModal #autocharge${upperType}Window`
-    );
+/* 第３モーダル全体の背景 */ 
+.autocharge-modal-overlay { 
+    position: fixed;
+    inset: 0;
 
-    if (targetWindow) {
-        targetWindow.classList.add('is-active');
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
-        // 対応する矢印を上向きにする
-        const menuItem = targetWindow.closest('.autocharge-menu-item');
-        const arrow = menuItem?.querySelector('.autocharge-arrow-icon');
-
-        if (arrow) {
-            arrow.classList.add('is-upward');
-        }
-    }
-}
-
-
-function selectDepositOption(type, value, event) {
-    if (!event) return;
-    event.stopPropagation(); 
-
-    // 【第３モーダル】か【第２モーダル】かを自動判定
-    const isAutocharge = event.target.closest('.autocharge-menu-list') !== null;
-
-    // 【UI更新対象の特定】
-    let menuIndex = 1;
-
-    if (type === 'amount') menuIndex = 2;     // 入金額
-    if (type === 'condition') menuIndex = 3;  // 入金条件（オートチャージのみ）
-
-    // 「支払い方法」：【第３モーダル】なら４番目、【第２モーダル】なら３番目
-    if (type === 'method') {
-        menuIndex = isAutocharge ? 4 : 3;
-    }    
-
-    // 文字を書き換える対象となる【DOM要素】をピンポイントで取得
-    const listClass = isAutocharge ? '.autocharge-menu-list' : '.deposit-menu-list'; 
-    const currentLabel = document.querySelector(`${listClass} .deposit-menu-item:nth-child(${menuIndex}) .current-value`);
-
-    //【防波堤（ガードクローズ）】もし DOM要素がまだ画面に存在しない場合は、ここで処理を中断する
-    if (!currentLabel) {
-        console.warn(`看板が見つかりません。listCrass: ${listClass}, menuIndex: ${menuIndex}`);
-        return;
-    }
-
-    // ======================================
-    // 【データ更新とDOM要素への文字反映】 
-    // ======================================
-
-    // A. カード選択
-    // 【第１・ヒーロー】と連動させないための金額更新
-
-    // 第３の現在選択中カード画像
-    const autochargeCurrentCardImg = document.getElementById('autochargeCurrentCardImg');  
-    // 第２の現在選択中カード画像
-    const depositCurrentCardImg = document.getElementById('depositCurrentCardImg');       
-  
-    if (type === 'card') {
-
-        if (isAutocharge) {
-            // 【第３モーダル】編集用
-            editingAutoTargetCardType = value;    
-
-        } else {
-            // 【第２モーダル】現在選択中カード	
-            depositTargetCardType = value;        
-
-
-        console.log(
-            '【第2】カード切替後',
-            'currentSelectedCardType =',
-            currentSelectedCardType,
-            'depositTargetCardType =',
-            depositTargetCardType,
-            'autoTargetCardType =',
-            autoTargetCardType
-        );
-
-        
-        }    
-
-        // オートチャージ機能
-        if (!isAutocharge && isAutochargeEnabled) {
-            renderAutochargeUI();
-
-        }
-
-        // カード画像を切り替える
-        if (value === 'main') {
-
-            // 第３
-            if (isAutocharge) {
-	        autochargeCurrentCardImg.src = 'images/my-card-main.svg'; 
-
-            //　第２
-	        } else {
-	            depositCurrentCardImg.src = 'images/my-card-main.svg';
-
-                const depositCardName = document.getElementById('depositCardName'); 
-
-                if (depositCardName) {
-                    depositCardName.textContent = `Starbucks Card`;
-                }	
-
-	        }
-
-            currentLabel.textContent = `¥${starbucksCardBalance.toLocaleString()}`;
-
-            } else if (value === 'sub') {
-
-            if (isAutocharge) {
-	        autochargeCurrentCardImg.src = 'images/my-card-sub.png'; 
-
-	        } else {
-	        depositCurrentCardImg.src = 'images/my-card-sub.png';
-
-            const depositCardName = document.getElementById('depositCardName'); 
-
-                if (depositCardName) {
-                    depositCardName.textContent = `サブカード`;
-                }	
-	        }
-
-            currentLabel.textContent = `¥${subCardBalance.toLocaleString()}`;
-        }
-
-    // B. 入金額・入金条件（画面の文字書き換え + 第３のみ変数保存ルール）
-    } else if (type === 'amount' || type === 'condition') {
-
-        // ドロップダウンのタイトル文字を拾うバグを防ぐため、数値に変換できるものだけ処理するガード
-        const numValue = Number(value);
-
-        if (!isNaN(numValue)) {
-
-            // 第３：編集用の入金額・入金条件
-            if (isAutocharge) {
-                if (type === 'amount')  editingAutochargeAmount = numValue; 
-                if (type === 'condition') editingAutochargeCondition = numValue; 
-            }  
-
-            currentLabel.textContent = `¥${numValue.toLocaleString()}`;
-
-        } else {
-            currentLabel.textContent = value;
-        }
-        
-    // C. 支払い方法
-    } else if (type === 'method') {
-        if (isAutocharge) {
-            editingAutochargeMethod = value; 
-        } 
-
-        currentLabel.textContent = value;
-    }    
-   
-    // 【第３モーダル専用】最上部のサマリーテキストをリアルタム更新する 
-    if (isAutocharge) {
-
-        const allSummaries = document.querySelectorAll('.autocharge-summary');
-
-        allSummaries.forEach(el => {
-            el.textContent = `オートチャージ：¥${editingAutochargeAmount.toLocaleString()}\n` +
-            `入金条件：残高が¥${editingAutochargeCondition.toLocaleString()}未満` ; 
-        });
-
-        // 【バリデーション】入金額が入金条件を下回っているかチェックする
-        const errorBox = document.getElementById('autoErrorMessage');
-        const conditionMenu = document.querySelector('.autocharge-menu-list .deposit-menu-item:nth-child(3)'); // 入金条件
-        const nextBtn = document.querySelector('.autocharge-next-btn'); // 次へボタン
-
-       if (Number(editingAutochargeAmount) < Number(editingAutochargeCondition)) { 
-
-            // 条件不一致：エラーを表示して、枠を赤くし、次へボタンを押せなくする
-            if (errorBox) errorBox.style.display = 'block';
-            if (conditionMenu) conditionMenu.classList.add('has-error'); // CSSで枠を赤くしたり「注意アイコン」をだす用
-            if (nextBtn) nextBtn.disabled = true; 
-
-        } else {
-
-            // 条件クリア：エラーを消して通常状態に戻す
-            if (errorBox) errorBox.style.display = 'none';
-            if (conditionMenu)  conditionMenu.classList.remove('has-error');
-            if (nextBtn) nextBtn.disabled = false;
-        }
-    }
-
-
-    // 【自動クローズ】 文字をコピーし終わったら、用済みになった「ドロップダウン」を閉じる 
-    const upperType = type.charAt(0).toUpperCase() + type.slice(1);
-
-    // 【ドロップダウンを特定】今開いていたドロップダウンのIDを自動で組み立てる
-    const windowId = isAutocharge ? `autocharge${upperType}Window` : `deposit${upperType}Window`;
-    const targetWindow = document.getElementById(windowId);
-
-    if (targetWindow) {
-        targetWindow.classList.remove('is-active');
-    }  
-} 
-
-
-
-
-		   
-ここは、入金もオートチャージ画面どちらも同じコードにしても問題なさそうだから（JSも含め）、同じにするのは？
-そしたら .autocharge-next-btn もいらないし。
-	
-	
-/* 配置領域 */
-.deposit-next-step-wrapper {
     display: flex;
-    justify-content: flex-end;
-    margin-top: 50px;
+    justify-content: center;
 
+    /* 下から出すために下揃え */
+    align-items: flex-end; 
+
+    opacity: 0;
+    visibility: hidden;  
+    pointer-events: none; 
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+
+    /* 第２モーダルより手間（11） */
+    z-index: 12; 
 }
 
-.deposit-next-step-btn {
-    color: #fff;
-    background-color: #00A862;
-    border-radius: 999px;
-    
-    width: 30%;
-    max-width: 100%;
+/* 表示状態 */
+.autocharge-modal-overlay.is-active {
+    opacity: 1;
+    visibility:  visible;
+    pointer-events: auto;
+}
+
+/* 白いモーダルシート */
+.autocharge-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: calc(100vh - 80px); 
+    height: calc(100dvh - 80px);
+
+    padding: 30px 20px 20px; 
     box-sizing: border-box;
+    background-color: #fff;
+    border-radius: 20px 20px 0 0;
 
-    padding: 12px 20px;
-    border: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
 
-    font-size: 18px;   
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);   
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32, 0.94, 0.6, 1); /
 }
 
-#depositModal	
-<div class="deposit-next-step-wrapper">
-  <button class="deposit-next-step-btn" onclick="goToDepositConfirm(event)">次へ</button> 
-</div>
+/* 表示 */
+.autocharge-modal-overlay.is-active .autocharge-modal-content {
+    transform: translateY(0); 
+}
 
-#autochargeModal	
-<div class="deposit-next-step-wrapper">
-  <button class="deposit-next-step-btn autocharge-next-btn" onclick="goToAutochargeConfirm(event)">次へ</button> 
-</div>
+/* オートチャージ設定画面 */
+.autocharge-screen-input.is-active {
+    display: block;
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.autocharge-modal-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+/* ボタンの配置・クリック領域  */
+.autocharge-close-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    
+    top: 15px;
+    left: 20px;
+
+    /* ボタンを置く領域 */
+    width: 30px;
+    height: 30px;
+    
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none; 
+}
+
+/* ボタン本体 */
+.autocharge-close-btn {
+    position: relative;
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* バツボタン */
+.autocharge-close-btn span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 1.5px;
+
+    top: 50%;
+    left: 50%;
+
+    background-color: var(--stb-text-gray);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* １本目の棒「右に４５度回転」 */
+.autocharge-close-btn span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.autocharge-close-btn span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
 
 
-
-
+			
 	
 	
     
